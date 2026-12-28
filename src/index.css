@@ -1,4 +1,8 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Source+Sans+3:wght@300;400;500;600;700&display=swap');
+/* Exact SAWISHA font system: Poppins 400/500/600/700, bundled latin woff2. */
+@font-face { font-family: "Poppins"; src: url("/fonts/poppins-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Poppins"; src: url("/fonts/poppins-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Poppins"; src: url("/fonts/poppins-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Poppins"; src: url("/fonts/poppins-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
 
 @tailwind base;
 @tailwind components;
@@ -6,127 +10,105 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 216 50% 10%;
-
-    --card: 0 0% 100%;
-    --card-foreground: 216 50% 10%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 216 50% 10%;
-
-    --primary: 220 60% 15%;
-    --primary-foreground: 0 0% 100%;
-
-    --secondary: 42 55% 60%;
-    --secondary-foreground: 220 60% 15%;
-
-    --muted: 220 20% 95%;
-    --muted-foreground: 220 15% 45%;
-
-    --accent: 42 55% 60%;
-    --accent-foreground: 220 60% 15%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 220 20% 88%;
-    --input: 220 20% 88%;
-    --ring: 42 55% 60%;
-
+    /* GLC palette (Emmanuel, 2026-12-28):
+       olive #606c38 · deep green #283618 · cream #fefae0 ·
+       tan #dda15e · burnt orange #bc6c25. Derived tints stay in family. */
+    --background: 52 100% 97%;        /* #fffdf0 cream-white surface */
+    --foreground: 88 38% 15%;         /* #283618 deep green */
+    --card: 52 100% 97%;
+    --card-foreground: 88 38% 15%;
+    --popover: 52 100% 97%;
+    --popover-foreground: 88 38% 15%;
+    --primary: 88 38% 15%;            /* #283618 */
+    --primary-foreground: 52 94% 94%; /* #fefae0 */
+    --secondary: 32 65% 62%;          /* #dda15e tan */
+    --secondary-foreground: 88 38% 15%;
+    --muted: 48 62% 88%;              /* derived cream tint */
+    --muted-foreground: 78 23% 31%;   /* #55603c derived olive */
+    --accent: 28 67% 44%;             /* #bc6c25 burnt orange */
+    --accent-foreground: 52 94% 94%;
+    --destructive: 3 74% 41%;         /* clear error red, kept distinguishable */
+    --destructive-foreground: 52 94% 94%;
+    --border: 46 44% 80%;             /* derived tan-cream */
+    --input: 46 38% 68%;
+    --ring: 74 32% 32%;               /* #606c38 olive */
     --radius: 0.375rem;
-
-    --navy: 220 60% 15%;
-    --navy-light: 220 45% 22%;
-    --navy-dark: 220 65% 8%;
-    --gold: 42 55% 60%;
-    --gold-light: 42 60% 72%;
-    --gold-dark: 42 50% 48%;
-    --cream: 40 30% 96%;
-
-    --font-heading: 'Playfair Display', Georgia, serif;
-    --font-body: 'Source Sans 3', system-ui, sans-serif;
-
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-}
-
-@layer base {
-  * {
-    @apply border-border;
+    --forest: 88 38% 15%;             /* #283618 */
+    --forest-light: 84 37% 21%;       /* #3a4a22 derived */
+    --forest-deep: 91 37% 11%;        /* #1c2712 derived */
+    --olive: 74 32% 32%;              /* #606c38 */
+    --olive-dark: 74 32% 24%;         /* #48512a derived */
+    --olive-light: 75 26% 48%;        /* #8a9a5b derived */
+    --tan: 32 65% 62%;                /* #dda15e */
+    --tan-light: 33 69% 72%;          /* #e9bc85 derived */
+    --clay: 28 67% 44%;               /* #bc6c25 */
+    --clay-dark: 27 69% 33%;          /* #8f4f1a derived, AA text on cream */
+    --cream: 52 94% 94%;              /* #fefae0 */
+    --cream-dark: 50 69% 88%;         /* #f6efcd derived section tint */
+    --font-heading: "Poppins","Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",Arial,sans-serif;
+    --font-body: "Poppins","Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",Arial,sans-serif;
   }
 
-  body {
-    @apply bg-background text-foreground font-body antialiased;
-  }
-
-  h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-heading);
-  }
+  * { @apply border-border; }
+  html { scroll-behavior: smooth; zoom: .9; overflow-x: clip; overscroll-behavior: none; }
+  html, body, #root { min-height: calc(100vh/.9); min-height: calc(100dvh/.9); }
+  body { @apply bg-cream font-body text-foreground antialiased; font-size: 14px; line-height: 1.5; }
+  h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading); letter-spacing: -0.02em; }
+  ::selection { background: hsl(var(--tan)); color: hsl(var(--forest)); }
+  :focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 2px; }
 }
 
 @layer components {
-  .section-padding {
-    @apply px-6 py-20 md:px-12 lg:px-24 lg:py-28;
+  .section-padding { @apply px-6 py-[70px]; }
+  .wrap { @apply mx-auto w-full max-w-[1160px]; }
+  .eyebrow { @apply font-body text-[12.5px] font-semibold uppercase tracking-[0.18em] text-clay-dark; }
+  .eyebrow-light { @apply font-body text-[12.5px] font-semibold uppercase tracking-[0.18em] text-tan; }
+  .btn-tan {
+    @apply inline-flex items-center justify-center gap-[7px] rounded-[7px] bg-tan px-[15px] py-2 font-body text-[13.5px] font-semibold text-forest transition-colors hover:bg-tan-light disabled:cursor-not-allowed disabled:opacity-60;
   }
-
-  .gold-gradient {
-    background: linear-gradient(135deg, hsl(var(--gold-dark)), hsl(var(--gold)), hsl(var(--gold-light)));
+  .btn-forest {
+    @apply inline-flex items-center justify-center gap-[7px] rounded-[7px] bg-forest px-[15px] py-2 font-body text-[13.5px] font-semibold text-cream transition-colors hover:bg-olive-dark disabled:cursor-not-allowed disabled:opacity-60;
   }
-
-  .navy-gradient {
-    background: linear-gradient(135deg, hsl(var(--navy-dark)), hsl(var(--navy)), hsl(var(--navy-light)));
+  .btn-outline-light {
+    @apply inline-flex items-center justify-center gap-[7px] rounded-[7px] border border-tan/70 px-[15px] py-2 font-body text-[13.5px] font-semibold text-tan transition-colors hover:bg-tan hover:text-forest;
   }
-
-  .gold-text {
-    background: linear-gradient(135deg, hsl(var(--gold-dark)), hsl(var(--gold)), hsl(var(--gold-light)));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-[7px] rounded-[7px] border border-forest/35 bg-background px-[15px] py-2 font-body text-[13.5px] font-semibold text-forest transition-colors hover:border-clay-dark hover:text-clay-dark disabled:cursor-not-allowed disabled:opacity-60;
   }
-
-  .gold-underline {
-    @apply relative;
+  .text-link {
+    @apply inline-flex items-center gap-1.5 font-body text-[12.5px] font-semibold uppercase tracking-wide text-clay-dark transition-colors hover:text-forest;
   }
-
-  .gold-underline::after {
-    content: '';
-    @apply absolute bottom-0 left-0 w-16 h-0.5;
-    background: linear-gradient(90deg, hsl(var(--gold)), hsl(var(--gold-light)));
+  .field {
+    @apply w-full rounded-[4px] border border-input bg-background px-[11px] py-[9px] font-body text-[13.5px] text-foreground placeholder:text-muted-foreground focus:border-olive focus:outline-none focus:ring-2 focus:ring-olive/35;
   }
+  .field-label { @apply mb-1 block font-body text-[12.5px] font-medium text-foreground; }
+  .field-error { @apply mt-1 flex items-center gap-1.5 font-body text-[12.5px] font-medium text-destructive; }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-[7px] border border-border bg-background px-[9px] py-[2.5px] font-body text-[12px] font-medium text-muted-foreground transition-colors hover:border-clay-dark hover:text-forest;
+  }
+  .chip-active { @apply border-forest bg-forest text-cream hover:text-cream; }
+  .card {
+    @apply flex h-full flex-col rounded-[6px] border border-border bg-background shadow-[0_1px_2px_rgba(40,54,24,0.07)] transition-shadow duration-300 hover:shadow-[0_14px_34px_-14px_rgba(40,54,24,0.30)];
+  }
+  .clay-rule { @apply h-[2px] w-8 bg-clay; }
 }
 
 @layer utilities {
-  .animate-fade-up {
-    animation: fadeUp 0.6s ease-out forwards;
-    opacity: 0;
+  .reveal { opacity: 0; transform: translateY(12px); transition: opacity 0.65s ease, transform 0.65s ease; }
+  .reveal.is-visible { opacity: 1; transform: none; }
+  .hero-in { animation: heroIn 0.7s ease both; }
+  .hero-in-1 { animation: heroIn 0.7s ease 0.08s both; }
+  .hero-in-2 { animation: heroIn 0.7s ease 0.16s both; }
+  .hero-in-3 { animation: heroIn 0.7s ease 0.24s both; }
+  @keyframes heroIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
   }
-
-  .animate-fade-in {
-    animation: fadeIn 0.6s ease-out forwards;
-    opacity: 0;
-  }
-
-  @keyframes fadeUp {
-    from {
-      opacity: 0;
-      transform: translateY(30px);
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal, .hero-in, .hero-in-1, .hero-in-2, .hero-in-3 {
+      opacity: 1; transform: none; transition: none; animation: none;
     }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  @keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
   }
 }

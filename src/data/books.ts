@@ -1,5 +1,6 @@
 export interface Book {
   id: string;
+  slug: string;
   title: string;
   author: string;
   price: number; // in KES
@@ -8,10 +9,11 @@ export interface Book {
   formats?: string[]; // e.g. ["Paperback", "eBook"]
 }
 
-// 📚 Add / edit your books here. Just tell me the title, author, and price.
+// Add / edit books here, or manage them in /admin once Supabase is connected.
 export const books: Book[] = [
   {
     id: "leadership-edge",
+    slug: "the-leadership-edge",
     title: "The Leadership Edge",
     author: "Churchill Okore",
     price: 1500,

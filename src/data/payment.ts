@@ -1,4 +1,6 @@
-// 💳 Update these with your real M-Pesa details
+// Replace these placeholders with the real M-Pesa details before accepting orders.
+// While paybillNumber is "XXXXXX" the site treats online ordering as not yet
+// configured and offers an email order instead of showing fake payment steps.
 export const payment = {
   mpesa: {
     type: "Paybill" as "Paybill" | "Till",

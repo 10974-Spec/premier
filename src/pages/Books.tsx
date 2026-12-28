@@ -1,19 +1,26 @@
-import { useEffect, useState } from "react";
-import { BookOpen } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import AnimatedSection from "@/components/AnimatedSection";
-import SectionHeading from "@/components/SectionHeading";
-import type { Book } from "@/data/books";
-import { payment } from "@/data/payment";
+import { EmptyState, LoadingState, PageHero } from "@/components/shared";
+import { usePageTitle } from "@/lib/usePageTitle";
+import { BookCard } from "@/components/BookCard";
 import { OrderDialog } from "@/components/OrderDialog";
+import { BooksArt } from "@/components/Illustrations";
+import { I, Icon } from "@/components/icons";
 import { loadPublishedBooks } from "@/lib/siteContent";
+import { filterBooks, paymentConfigured, type BookSort } from "@/lib/content";
+import type { Book } from "@/data/books";
 import { toast } from "sonner";
 
 const Books = () => {
+  usePageTitle("Books");
   const [books, setBooks] = useState<Book[]>([]);
   const [loading, setLoading] = useState(true);
   const [selected, setSelected] = useState<Book | null>(null);
   const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const [format, setFormat] = useState("All");
+  const [sort, setSort] = useState<BookSort>("featured");
 
   useEffect(() => {
     let active = true;
@@ -24,77 +31,114 @@ const Books = () => {
     return () => { active = false; };
   }, []);
 
-  const openOrder = (book: Book) => {
-    setSelected(book);
-    setOpen(true);
-  };
+  const formats = useMemo(
+    () => ["All", ...Array.from(new Set(books.flatMap((b) => b.formats ?? []))).sort()],
+    [books],
+  );
+  const shown = useMemo(() => filterBooks(books, { query, format, sort }), [books, query, format, sort]);
 
   return (
-    <div className="pt-20">
-      {/* Hero */}
-      <section className="navy-gradient py-20 md:py-28">
-        <div className="max-w-7xl mx-auto px-6 text-center">
-          <p className="text-gold font-body text-sm tracking-[0.3em] uppercase mb-4">Bookstore</p>
-          <h1 className="font-heading text-4xl md:text-6xl font-bold text-primary-foreground mb-6">
-            Books by <span className="gold-text">Churchill Okore</span>
-          </h1>
-          <p className="font-body text-primary-foreground/70 text-lg max-w-2xl mx-auto">
-            Insights on leadership, strategy, and organizational transformation — pay easily via M-Pesa.
-          </p>
-        </div>
-      </section>
+    <div>
+      <PageHero
+        eyebrow="Bookstore"
+        title="Books by Churchill Okore"
+        description="Practical writing on leadership, strategy and organizational transformation — for leaders who want frameworks they can use on Monday morning."
+        art={<BooksArt className="h-auto w-full" />}
+      >
+        <span className="inline-flex items-center gap-2 font-body text-sm text-cream/80">
+          <Icon icon={I.money} size={20} className="text-tan" />
+          {paymentConfigured() ? "Pay by M-Pesa, then send your confirmation." : "Order by email — GLC confirms availability and payment."}
+        </span>
+      </PageHero>
 
-      {/* Books */}
       <section className="section-padding">
-        <div className="max-w-7xl mx-auto">
-          <AnimatedSection>
-            <SectionHeading label="Our Library" title="Featured Titles" description="Premium reads for leaders ready to grow." />
-          </AnimatedSection>
+        <div className="wrap">
+          <div className="grid gap-4 lg:grid-cols-[1fr_auto] lg:items-end">
+            <div>
+              <label htmlFor="book-search" className="field-label">Search books</label>
+              <div className="relative">
+                <Icon icon={I.search} size={20} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
+                <input
+                  id="book-search"
+                  type="search"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="Search by title, author or topic…"
+                  className="field pl-11"
+                />
+              </div>
+            </div>
+            <div>
+              <label htmlFor="book-sort" className="field-label">Sort</label>
+              <select id="book-sort" value={sort} onChange={(e) => setSort(e.target.value as BookSort)} className="field lg:w-52">
+                <option value="featured">Featured</option>
+                <option value="price-asc">Price: low to high</option>
+                <option value="price-desc">Price: high to low</option>
+                <option value="title">Title A–Z</option>
+              </select>
+            </div>
+          </div>
+
+          <div className="mt-5 flex flex-wrap gap-2" role="group" aria-label="Filter by format">
+            {formats.map((f) => (
+              <button
+                key={f}
+                type="button"
+                aria-pressed={format === f}
+                onClick={() => setFormat(f)}
+                className={`chip ${format === f ? "chip-active" : ""}`}
+              >
+                <Icon icon={f === "All" ? I.library : f.toLowerCase().includes("ebook") ? I.phone : I.book} size={18} />
+                {f === "All" ? "All formats" : f}
+              </button>
+            ))}
+          </div>
 
           {loading ? (
-            <p className="py-16 text-center text-muted-foreground">Loading books…</p>
+            <LoadingState label="Loading books…" />
           ) : books.length === 0 ? (
-            <div className="text-center py-20 border border-dashed border-border rounded-lg">
-              <BookOpen className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
-              <h3 className="font-heading text-xl font-semibold mb-2">No books available yet</h3>
+            <div className="mt-12">
+              <EmptyState icon="bookOpen" title="No books available yet" text="New titles will appear here as they are published. Meanwhile, explore GLC's services and insights." action={<Link to="/services" className="btn-forest">Explore services</Link>} />
+            </div>
+          ) : shown.length === 0 ? (
+            <div className="mt-12">
+              <EmptyState
+                icon="search"
+                title="No books match that search"
+                text="Try a shorter search term, or clear the format filter."
+                action={<button type="button" className="btn-forest" onClick={() => { setQuery(""); setFormat("All"); }}>Clear search and filters</button>}
+              />
             </div>
           ) : (
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-              {books.map((book) => (
-                <AnimatedSection key={book.id}>
-                  <div className="group bg-background border border-border rounded-lg overflow-hidden hover:shadow-xl hover:border-gold/30 transition-all duration-300 h-full flex flex-col">
-                    <div className="aspect-[3/4] bg-muted overflow-hidden flex items-center justify-center">
-                      {book.cover ? (
-                        <img src={book.cover} alt={book.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
-                      ) : (
-                        <BookOpen className="h-20 w-20 text-muted-foreground" />
-                      )}
-                    </div>
-                    <div className="p-6 flex flex-col flex-1">
-                      <h3 className="font-heading text-lg font-semibold text-foreground mb-1">{book.title}</h3>
-                      <p className="font-body text-xs uppercase tracking-wider text-gold mb-3">by {book.author}</p>
-                      <p className="font-body text-sm text-muted-foreground line-clamp-3 mb-4 flex-1">{book.description}</p>
-                      {book.formats && (
-                        <div className="flex flex-wrap gap-1 mb-4">
-                          {book.formats.map((f) => (
-                            <span key={f} className="text-xs px-2 py-0.5 rounded border border-border text-muted-foreground">{f}</span>
-                          ))}
-                        </div>
-                      )}
-                      <div className="flex items-center justify-between mt-auto">
-                        <span className="font-heading text-xl font-bold text-navy">
-                          {payment.currency} {book.price.toLocaleString()}
-                        </span>
-                        <Button onClick={() => openOrder(book)} className="gold-gradient text-navy-dark hover:opacity-90">
-                          Order Now
-                        </Button>
-                      </div>
-                    </div>
-                  </div>
-                </AnimatedSection>
+            <>
+              <p className="mt-8 font-body text-sm text-muted-foreground" role="status">
+                Showing {shown.length} of {books.length} title{books.length === 1 ? "" : "s"}{format !== "All" ? ` in ${format}` : ""}.
+              </p>
+              <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {shown.map((book, i) => (
+                  <AnimatedSection key={book.slug} delay={i * 0.06} className="h-full">
+                    <BookCard book={book} onOrder={(b) => { setSelected(b); setOpen(true); }} />
+                  </AnimatedSection>
+                ))}
+              </div>
+            </>
+          )}
+
+          <AnimatedSection className="mt-16">
+            <div className="grid gap-8 rounded-md bg-cream-dark p-7 md:grid-cols-3 md:p-10">
+              {[
+                { icon: I.bag, title: "1. Choose your book", text: "Pick a title and format — paperback or eBook where available — then open the order dialog." },
+                { icon: I.money, title: paymentConfigured() ? "2. Pay by M-Pesa" : "2. Send your order", text: paymentConfigured() ? "Pay the exact amount to the Paybill shown, using the account number provided." : "Email the pre-filled order to GLC. Nothing is charged until GLC confirms availability and how to pay." },
+                { icon: I.checkCircle, title: "3. Confirm and receive", text: paymentConfigured() ? "Send your M-Pesa confirmation by email or WhatsApp so GLC can deliver your copy." : "GLC replies to confirm your order, delivery for paperback, or email delivery for eBook." },
+              ].map((step) => (
+                <div key={step.title}>
+                  <Icon icon={step.icon} size={18} className="text-clay-dark" />
+                  <h3 className="mt-3 font-heading text-lg font-bold">{step.title}</h3>
+                  <p className="mt-1.5 font-body text-sm leading-relaxed text-muted-foreground">{step.text}</p>
+                </div>
               ))}
             </div>
-          )}
+          </AnimatedSection>
         </div>
       </section>
 

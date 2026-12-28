@@ -1,101 +1,132 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Award, BarChart3, Building2, CheckCircle, Compass, Users } from "lucide-react";
 import AnimatedSection from "@/components/AnimatedSection";
+import { CtaBand, PageHero } from "@/components/shared";
+import { usePageTitle } from "@/lib/usePageTitle";
+import { ServiceArt } from "@/components/ServiceArt";
+import { StrategyArt } from "@/components/Illustrations";
+import { I, Icon } from "@/components/icons";
+import { engagementSteps, services } from "@/data/services";
 
-const services = [
-  {
-    icon: Compass,
-    title: "Strategic Leadership Development",
-    desc: "Our leadership programs cultivate the skills, mindset, and capabilities needed to lead in today's complex world.",
-    benefits: ["360° leadership assessments", "Custom development roadmaps", "Leadership pipeline design", "Succession planning"],
-  },
-  {
-    icon: Building2,
-    title: "Organizational Transformation",
-    desc: "We help organizations redesign their structures, processes, and cultures for optimal performance.",
-    benefits: ["Operating model design", "Process optimization", "Digital transformation", "Performance management systems"],
-  },
-  {
-    icon: BarChart3,
-    title: "Business Strategy & Execution",
-    desc: "Turning strategic vision into reality with actionable plans and measurable outcomes.",
-    benefits: ["Market analysis & positioning", "Growth strategy development", "Strategic planning workshops", "KPI frameworks"],
-  },
-  {
-    icon: Users,
-    title: "Corporate Culture & Change Management",
-    desc: "Building resilient, adaptive cultures that embrace change and foster continuous innovation.",
-    benefits: ["Culture diagnostics", "Change readiness assessments", "Stakeholder engagement", "Communication strategies"],
-  },
-  {
-    icon: Award,
-    title: "Executive Coaching & Mentorship",
-    desc: "Personalized coaching for C-suite executives and senior leaders to unlock their full potential.",
-    benefits: ["One-on-one coaching", "Team coaching programs", "Executive presence development", "Conflict resolution"],
-  },
-];
+const Services = () => {
+  usePageTitle("Services");
+  const [active, setActive] = useState<string>("all");
+  const shown = active === "all" ? services : services.filter((s) => s.slug === active);
 
-const Services = () => (
-  <div className="pt-20">
-    <section className="relative py-24 md:py-32 navy-gradient">
-      <div className="max-w-4xl mx-auto text-center px-6">
-        <p className="text-gold font-body text-sm tracking-[0.3em] uppercase mb-4">Our Services</p>
-        <h1 className="font-heading text-4xl md:text-5xl font-bold text-primary-foreground mb-6">What We Offer</h1>
-        <p className="font-body text-primary-foreground/60 text-lg max-w-2xl mx-auto">
-          Comprehensive consulting solutions designed to transform your organization and empower your leaders.
-        </p>
-      </div>
-    </section>
+  return (
+    <div>
+      <PageHero
+        eyebrow="Our services"
+        title="Consulting that starts with leadership"
+        description="Five disciplines, one goal: leaders and organizations performing at the level their strategy demands. Filter by discipline, or open a service for the full detail."
+        art={<StrategyArt className="h-auto w-full" />}
+      >
+        <Link to="/booking" className="btn-tan">Book a consultation <Icon icon={I.arrowRight} size={18} /></Link>
+        <Link to="/faq" className="btn-outline-light">Read the FAQ</Link>
+      </PageHero>
 
-    <section className="section-padding">
-      <div className="max-w-5xl mx-auto space-y-20">
-        {services.map((s, i) => (
-          <AnimatedSection key={s.title}>
-            <div className={`grid md:grid-cols-2 gap-12 items-center ${i % 2 === 1 ? "md:direction-rtl" : ""}`}>
-              <div className={i % 2 === 1 ? "md:order-2" : ""}>
-                <div className="w-14 h-14 rounded-lg gold-gradient flex items-center justify-center mb-6">
-                  <s.icon className="h-8 w-8 text-navy-dark" aria-hidden="true" />
-                </div>
-                <h2 className="font-heading text-2xl md:text-3xl font-bold text-foreground mb-4">{s.title}</h2>
-                <p className="font-body text-muted-foreground leading-relaxed mb-6">{s.desc}</p>
-                <Link to={`/contact?service=${encodeURIComponent(s.title)}`} className="inline-flex items-center gap-2 text-gold font-body font-semibold text-sm uppercase tracking-wider hover:gap-3 transition-all">
-                  Get Started <ArrowRight size={16} />
-                </Link>
-              </div>
-              <div className={`bg-cream rounded-lg p-8 ${i % 2 === 1 ? "md:order-1" : ""}`}>
-                <h4 className="font-heading text-sm font-semibold text-foreground uppercase tracking-wider mb-4">Key Benefits</h4>
-                <ul className="space-y-3">
-                  {s.benefits.map((b) => (
-                    <li key={b} className="flex items-start gap-3 font-body text-sm text-muted-foreground">
-                      <CheckCircle size={16} className="text-gold mt-0.5 shrink-0" />
-                      {b}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </AnimatedSection>
-        ))}
-      </div>
-    </section>
+      <section className="section-padding">
+        <div className="wrap">
+          <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter services">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={active === "all"}
+              onClick={() => setActive("all")}
+              className={`chip ${active === "all" ? "chip-active" : ""}`}
+            >
+              <Icon icon={I.library} size={20} /> All services
+            </button>
+            {services.map((s) => (
+              <button
+                key={s.slug}
+                type="button"
+                role="tab"
+                aria-selected={active === s.slug}
+                onClick={() => setActive(s.slug)}
+                className={`chip ${active === s.slug ? "chip-active" : ""}`}
+              >
+                <Icon icon={I[s.icon]} size={20} /> {s.title}
+              </button>
+            ))}
+          </div>
 
-    {/* CTA */}
-    <section className="section-padding navy-gradient text-center">
-      <AnimatedSection>
-        <div className="max-w-3xl mx-auto">
-          <h2 className="font-heading text-3xl md:text-4xl font-bold text-primary-foreground mb-6">
-            Need a <span className="gold-text">Tailored Solution?</span>
-          </h2>
-          <p className="font-body text-primary-foreground/60 text-lg mb-10">
-            Every organization is unique. Let's discuss how we can craft a consulting engagement that fits your needs.
-          </p>
-          <Link to="/contact?service=General%20Consultation" className="inline-block px-10 py-4 gold-gradient text-navy-dark font-body font-semibold text-sm uppercase tracking-wider rounded hover:opacity-90 transition-opacity">
-            Schedule a Consultation
-          </Link>
+          <div className="mt-12 space-y-16">
+            {shown.map((s, i) => (
+              <AnimatedSection key={s.slug}>
+                <article className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+                  <div className={i % 2 === 1 ? "lg:order-2" : ""}>
+                    <Icon icon={I[s.icon]} size={20} className="text-clay-dark" />
+                    <h2 className="mt-4 font-heading text-3xl font-bold leading-tight">{s.title}</h2>
+                    <div className="clay-rule mt-4" aria-hidden="true" />
+                    <p className="mt-5 font-body leading-relaxed text-muted-foreground">{s.description}</p>
+                    <p className="mt-5 font-body text-sm">
+                      <span className="font-bold text-foreground">Who it is for: </span>
+                      <span className="text-muted-foreground">{s.whoFor.join(" · ")}</span>
+                    </p>
+                    <div className="mt-7 flex flex-wrap gap-3">
+                      <Link to={`/services/${s.slug}`} className="btn-forest">
+                        Full detail <Icon icon={I.arrowRight} size={20} />
+                      </Link>
+                      <Link to={`/booking?service=${encodeURIComponent(s.title)}`} className="btn-outline">
+                        Book this service
+                      </Link>
+                    </div>
+                  </div>
+                  <div className={i % 2 === 1 ? "lg:order-1" : ""}>
+                    <div className="mx-auto w-full max-w-[480px]">
+                      <ServiceArt service={s} />
+                    </div>
+                    <div className="mt-5 rounded-md bg-cream-dark p-6">
+                      <h3 className="flex items-center gap-2 font-heading text-sm font-bold uppercase tracking-wider">
+                        <Icon icon={I.checklist} size={20} className="text-clay-dark" /> What is included
+                      </h3>
+                      <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+                        {s.benefits.map((b) => (
+                          <li key={b} className="flex items-start gap-2 font-body text-sm text-foreground/85">
+                            <Icon icon={I.checkCircle} size={18} className="mt-0.5 shrink-0 text-clay-dark" /> {b}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </article>
+              </AnimatedSection>
+            ))}
+          </div>
         </div>
-      </AnimatedSection>
-    </section>
-  </div>
-);
+      </section>
+
+      <section className="section-padding bg-cream-dark">
+        <div className="wrap">
+          <AnimatedSection>
+            <p className="eyebrow text-center">Every engagement</p>
+            <h2 className="mt-3 text-center font-heading text-3xl font-bold md:text-4xl">How the work runs</h2>
+            <div className="clay-rule mx-auto mt-5" aria-hidden="true" />
+          </AnimatedSection>
+          <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {engagementSteps.map((step, i) => (
+              <AnimatedSection key={step.title} delay={i * 0.07}>
+                <li>
+                  <div className="flex items-center gap-3">
+                    <Icon icon={I[step.icon]} size={18} className="text-clay-dark" />
+                    <span className="font-heading text-4xl font-bold text-forest/15" aria-hidden="true">{i + 1}</span>
+                  </div>
+                  <h3 className="mt-3 font-heading text-lg font-bold">{step.title}</h3>
+                  <p className="mt-2 font-body text-sm leading-relaxed text-muted-foreground">{step.text}</p>
+                </li>
+              </AnimatedSection>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <CtaBand
+        title="Need a tailored solution?"
+        text="Every organization is unique. Tell us about yours and we will shape an engagement that fits — starting with a consultation at a time that suits you (EAT)."
+      />
+    </div>
+  );
+};
 
 export default Services;

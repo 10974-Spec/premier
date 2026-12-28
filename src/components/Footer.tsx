@@ -1,68 +1,104 @@
 import { Link } from "react-router-dom";
-import { Mail, Phone, MapPin, Linkedin, Twitter, Facebook } from "lucide-react";
-import logo from "@/assets/glc-logo.png";
+import { I, Icon } from "@/components/icons";
+import { services, siteContact } from "@/data/services";
+import { mailtoLink } from "@/lib/content";
+import logoMark from "@/assets/logo-mark-160.webp";
+
+const explore = [
+  { label: "About GLC", path: "/about" },
+  { label: "Services", path: "/services" },
+  { label: "Books", path: "/books" },
+  { label: "Insights", path: "/blog" },
+  { label: "Book a consultation", path: "/booking" },
+  { label: "FAQ", path: "/faq" },
+  { label: "Contact", path: "/contact" },
+];
 
 const Footer = () => (
-  <footer className="bg-navy-dark text-primary-foreground/70">
-    <div className="max-w-7xl mx-auto px-6 lg:px-12 py-16">
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
-        {/* Brand */}
-        <div className="space-y-4">
-          <div className="flex items-center gap-3">
-            <img src={logo} alt="GLC" className="h-20 object-contain rounded" />
-            <div>
-              <p className="font-heading text-primary-foreground text-lg font-semibold">GLC Consulting</p>
-            </div>
-          </div>
-          <p className="text-sm leading-relaxed font-body">
-            Transforming businesses and empowering leaders across Africa and beyond.
-          </p>
-          <div className="flex gap-4 pt-2">
-            <a href="#" className="text-primary-foreground/50 hover:text-gold transition-colors"><Linkedin size={18} /></a>
-            <a href="#" className="text-primary-foreground/50 hover:text-gold transition-colors"><Twitter size={18} /></a>
-            <a href="#" className="text-primary-foreground/50 hover:text-gold transition-colors"><Facebook size={18} /></a>
-          </div>
-        </div>
-
-        {/* Quick Links */}
-        <div>
-          <h4 className="font-heading text-primary-foreground text-sm font-semibold uppercase tracking-wider mb-6">Quick Links</h4>
-          <div className="space-y-3 font-body text-sm">
-            {[
-              { label: "About Us", path: "/about" },
-              { label: "Our Services", path: "/services" },
-              { label: "Blog & Insights", path: "/blog" },
-              { label: "Contact Us", path: "/contact" },
-            ].map((l) => (
-              <Link key={l.path} to={l.path} className="block hover:text-gold transition-colors">{l.label}</Link>
-            ))}
-          </div>
-        </div>
-
-        {/* Services */}
-        <div>
-          <h4 className="font-heading text-primary-foreground text-sm font-semibold uppercase tracking-wider mb-6">Services</h4>
-          <div className="space-y-3 font-body text-sm">
-            <p>Strategic Leadership</p>
-            <p>Organizational Transformation</p>
-            <p>Business Strategy</p>
-            <p>Executive Coaching</p>
-          </div>
-        </div>
-
-        {/* Contact */}
-        <div>
-          <h4 className="font-heading text-primary-foreground text-sm font-semibold uppercase tracking-wider mb-6">Contact</h4>
-          <div className="space-y-3 font-body text-sm">
-            <div className="flex items-center gap-3"><Mail size={14} className="text-gold" /><span>info@glcconsulting.com</span></div>
-            <div className="flex items-center gap-3"><Phone size={14} className="text-gold" /><span>+254 700 000 000</span></div>
-            <div className="flex items-center gap-3"><MapPin size={14} className="text-gold" /><span>Nairobi, Kenya</span></div>
-          </div>
-        </div>
+  <footer className="bg-forest text-cream/75">
+    <div className="wrap grid gap-12 px-5 py-16 sm:px-8 md:grid-cols-2 md:px-12 lg:grid-cols-[1.3fr_1fr_1.2fr_1.1fr] lg:px-16">
+      <div>
+        <Link to="/" className="flex items-center gap-3" aria-label="GLC Consulting — home">
+          <img src={logoMark} alt="" width={56} height={56} loading="lazy" className="h-14 w-14 object-contain" />
+          <span className="leading-tight">
+            <span className="block font-heading text-lg font-bold text-cream">Churchill Okore</span>
+            <span className="block font-body text-[10px] font-bold uppercase tracking-[0.22em] text-tan">
+              Global Leadership Consulting
+            </span>
+          </span>
+        </Link>
+        <p className="mt-5 max-w-sm font-body text-sm leading-relaxed">
+          Strategic leadership and organizational transformation consulting for executives, enterprises,
+          government institutions, NGOs and educational institutions — from Nairobi, across Africa and beyond.
+        </p>
+        <a
+          href={mailtoLink(siteContact.email, "Subscribe to GLC insights", "Hello GLC team,\n\nPlease add me to the GLC insights mailing list.\n\nName: ")}
+          className="mt-6 inline-flex items-center gap-2 font-body text-sm font-bold uppercase tracking-wider text-tan hover:text-tan"
+        >
+          <Icon icon={I.news} size={18} /> Get insights by email
+        </a>
       </div>
 
-      <div className="border-t border-primary-foreground/10 mt-12 pt-8 text-center font-body text-xs">
-        <p>© {new Date().getFullYear()} Churchill Okore GLC Consulting. All rights reserved.</p>
+      <nav aria-label="Explore">
+        <h3 className="font-heading text-sm font-bold uppercase tracking-wider text-cream">Explore</h3>
+        <div className="clay-rule mt-3" aria-hidden="true" />
+        <ul className="mt-5 space-y-2.5 font-body text-sm">
+          {explore.map((l) => (
+            <li key={l.path}><Link to={l.path} className="hover:text-tan">{l.label}</Link></li>
+          ))}
+        </ul>
+      </nav>
+
+      <nav aria-label="Services">
+        <h3 className="font-heading text-sm font-bold uppercase tracking-wider text-cream">Services</h3>
+        <div className="clay-rule mt-3" aria-hidden="true" />
+        <ul className="mt-5 space-y-2.5 font-body text-sm">
+          {services.map((s) => (
+            <li key={s.slug}>
+              <Link to={`/services/${s.slug}`} className="inline-flex items-start gap-2 hover:text-tan">
+                <Icon icon={I[s.icon]} size={20} className="mt-0.5 shrink-0 text-tan" />
+                {s.title}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <div>
+        <h3 className="font-heading text-sm font-bold uppercase tracking-wider text-cream">Contact</h3>
+        <div className="clay-rule mt-3" aria-hidden="true" />
+        <ul className="mt-5 space-y-3.5 font-body text-sm">
+          <li>
+            <a href={`mailto:${siteContact.email}`} className="flex items-center gap-2.5 hover:text-tan">
+              <Icon icon={I.mail} size={18} className="shrink-0 text-tan" /> {siteContact.email}
+            </a>
+          </li>
+          <li>
+            <a href={`mailto:${siteContact.booksEmail}`} className="flex items-center gap-2.5 hover:text-tan">
+              <Icon icon={I.book} size={18} className="shrink-0 text-tan" /> {siteContact.booksEmail} (book orders)
+            </a>
+          </li>
+          <li className="flex items-center gap-2.5">
+            <Icon icon={I.location} size={18} className="shrink-0 text-tan" /> {siteContact.location}
+          </li>
+          <li className="flex items-center gap-2.5">
+            <Icon icon={I.calendarCheck} size={18} className="shrink-0 text-tan" /> Consultations by appointment (EAT)
+          </li>
+        </ul>
+        <Link to="/booking" className="btn-tan mt-6 px-5 py-2.5">Book a consultation</Link>
+      </div>
+    </div>
+
+    <div className="border-t border-cream/10">
+      <div className="wrap flex flex-wrap items-center justify-between gap-3 px-5 py-6 font-body text-xs text-cream/75 sm:px-8 md:px-12 lg:px-16">
+        <p>© {new Date().getFullYear()} Churchill Okore Global Leadership Consulting. All rights reserved. Illustrations by{" "}<a href="https://storyset.com" target="_blank" rel="noreferrer" className="underline decoration-cream/30 underline-offset-2 hover:text-tan">Storyset</a>.</p>
+        <nav className="flex flex-wrap gap-x-5 gap-y-2" aria-label="Legal">
+          <Link to="/privacy" className="hover:text-tan">Privacy policy</Link>
+          <Link to="/terms" className="hover:text-tan">Terms of use</Link>
+          <Link to="/admin" className="inline-flex items-center gap-1.5 hover:text-tan">
+            <Icon icon={I.lock} size={16} /> Admin
+          </Link>
+        </nav>
       </div>
     </div>
   </footer>
