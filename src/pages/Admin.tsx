@@ -351,7 +351,7 @@ const Admin = () => {
     return (
       <main className="min-h-[70vh] bg-cream-dark px-6 pb-24 pt-32">
         <section className="mx-auto max-w-2xl border border-border bg-background p-8">
-          <Icon icon={I.settings} size={20} className="text-clay-dark" />
+          <Icon icon={I.settings} size={20} className="text-gold-deep" />
           <h1 className="mt-4 font-heading text-3xl font-bold">Admin setup required</h1>
           <p className="mt-3 text-muted-foreground">Online bookings and admin sign-in need a Supabase project. Add <code>VITE_SUPABASE_URL</code> and <code>VITE_SUPABASE_ANON_KEY</code> to a root <code>.env.local</code> file, apply the migrations in <code>supabase/migrations</code>, then restart the dev server. See <code>SUPABASE_SETUP.md</code> for the full setup and admin account steps.</p>
         </section>
@@ -367,8 +367,8 @@ const Admin = () => {
     return (
       <main className="min-h-[75vh] bg-cream-dark px-6 pb-24 pt-32">
         <section className="mx-auto max-w-md bg-background p-8 shadow-sm">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-tan">GLC content management</p>
-          <Icon icon={I.lock} size={18} className="mt-3 text-clay-dark" />
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">GLC content management</p>
+          <Icon icon={I.lock} size={18} className="mt-3 text-gold-deep" />
           <h1 className="mt-3 font-heading text-3xl font-bold">Admin sign in</h1>
           <p className="mt-2 text-sm text-muted-foreground">Use the administrator account created in Supabase.</p>
           <form onSubmit={handleSignIn} className="mt-7 space-y-5">
@@ -379,7 +379,7 @@ const Admin = () => {
               <input required type="password" autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} className="mt-2 w-full rounded border border-border bg-background px-3 py-3" />
             </label>
             {authError && <p role="alert" className="text-sm text-destructive">{authError}</p>}
-            <button disabled={busy} className="w-full px-5 py-3 bg-tan font-semibold text-forest disabled:opacity-60">{busy ? "Signing in…" : "Sign in"}</button>
+            <button disabled={busy} className="w-full px-5 py-3 bg-gold font-semibold text-navy disabled:opacity-60">{busy ? "Signing in…" : "Sign in"}</button>
           </form>
         </section>
       </main>
@@ -392,7 +392,7 @@ const Admin = () => {
         <section className="mx-auto max-w-xl border border-border bg-background p-8">
           <h1 className="font-heading text-3xl font-bold">Admin access not enabled</h1>
           <p className="mt-3 text-muted-foreground">This account is signed in, but it has not been added to the site administrator list.</p>
-          <button onClick={handleSignOut} className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-tan"><Icon icon={I.logout} size={20} /> Sign out</button>
+          <button onClick={handleSignOut} className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-gold"><Icon icon={I.logout} size={20} /> Sign out</button>
         </section>
       </main>
     );
@@ -416,16 +416,16 @@ const Admin = () => {
       <div className="mx-auto max-w-[1160px]">
         <header className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-tan">GLC Consulting</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">GLC Consulting</p>
             <h1 className="mt-2 font-heading text-3xl font-bold">Admin dashboard</h1>
             <p className="mt-1 text-sm text-muted-foreground">Signed in as {user.email}</p>
           </div>
-          <button onClick={handleSignOut} className="inline-flex items-center gap-2 border border-border bg-background px-4 py-2 text-sm font-medium hover:border-tan"><Icon icon={I.logout} size={20} /> Sign out</button>
+          <button onClick={handleSignOut} className="inline-flex items-center gap-2 border border-border bg-background px-4 py-2 text-sm font-medium hover:border-gold"><Icon icon={I.logout} size={20} /> Sign out</button>
         </header>
 
         <div className="mb-8 flex flex-wrap gap-2 border-b border-border" role="tablist" aria-label="Admin sections">
           {tabs.map(({ id, label, icon, count }) => (
-            <button key={id} role="tab" aria-selected={activeTab === id} onClick={() => setActiveTab(id)} className={`inline-flex items-center gap-2 border-b-2 px-4 py-3 text-sm font-semibold ${activeTab === id ? "border-tan text-forest" : "border-transparent text-muted-foreground hover:text-foreground"}`}>
+            <button key={id} role="tab" aria-selected={activeTab === id} onClick={() => setActiveTab(id)} className={`inline-flex items-center gap-2 border-b-2 px-4 py-3 text-sm font-semibold ${activeTab === id ? "border-gold text-navy" : "border-transparent text-muted-foreground hover:text-foreground"}`}>
               <Icon icon={I[icon]} size={18} /> {label}{count !== undefined && <span className="text-xs text-muted-foreground">{count}</span>}
             </button>
           ))}
@@ -441,9 +441,9 @@ const Admin = () => {
                 { icon: "file" as const, label: "Published articles", value: posts.filter((p) => p.published).length, tab: "blogs" as AdminTab },
                 { icon: "bookOpen" as const, label: "Published books", value: books.filter((b) => b.published).length, tab: "books" as AdminTab },
               ].map((card) => (
-                <button key={card.label} type="button" onClick={() => setActiveTab(card.tab)} className="border border-border bg-background p-6 text-left transition-colors hover:border-tan">
-                  <Icon icon={I[card.icon]} size={18} className="text-clay-dark" />
-                  <p className="mt-3 font-heading text-4xl font-bold text-forest">{card.value}</p>
+                <button key={card.label} type="button" onClick={() => setActiveTab(card.tab)} className="border border-border bg-background p-6 text-left transition-colors hover:border-gold">
+                  <Icon icon={I[card.icon]} size={18} className="text-gold-deep" />
+                  <p className="mt-3 font-heading text-4xl font-bold text-navy">{card.value}</p>
                   <p className="mt-1 text-sm text-muted-foreground">{card.label}</p>
                 </button>
               ))}
@@ -461,30 +461,30 @@ const Admin = () => {
                           <p className="truncate font-semibold">{b.name}</p>
                           <p className="text-xs text-muted-foreground">{b.service || "General Consultation"} · {b.preferred_date} {b.preferred_time} EAT</p>
                         </div>
-                        <span className="text-xs font-bold uppercase tracking-wider text-clay-dark">{b.status}</span>
+                        <span className="text-xs font-bold uppercase tracking-wider text-gold-deep">{b.status}</span>
                       </li>
                     ))}
                   </ul>
                 )}
-                <button type="button" onClick={() => setActiveTab("bookings")} className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold uppercase tracking-wider text-clay-dark hover:text-forest">
+                <button type="button" onClick={() => setActiveTab("bookings")} className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold uppercase tracking-wider text-gold-deep hover:text-navy">
                   Manage consultations <Icon icon={I.arrowRight} size={18} />
                 </button>
               </div>
               <div className="border border-border bg-background p-6">
                 <h2 className="font-heading text-xl font-bold">Quick actions</h2>
                 <div className="mt-4 grid gap-3">
-                  <button type="button" onClick={() => { setBlogDraft(emptyBlog()); setBlogImage(null); setActiveTab("blogs"); }} className="inline-flex items-center gap-2 border border-border px-4 py-3 text-left text-sm font-semibold hover:border-tan">
-                    <Icon icon={I.plus} size={18} className="text-clay-dark" /> Write a new article
+                  <button type="button" onClick={() => { setBlogDraft(emptyBlog()); setBlogImage(null); setActiveTab("blogs"); }} className="inline-flex items-center gap-2 border border-border px-4 py-3 text-left text-sm font-semibold hover:border-gold">
+                    <Icon icon={I.plus} size={18} className="text-gold-deep" /> Write a new article
                   </button>
-                  <button type="button" onClick={() => { setBookDraft(emptyBook()); setBookCover(null); setBookFile(null); setActiveTab("books"); }} className="inline-flex items-center gap-2 border border-border px-4 py-3 text-left text-sm font-semibold hover:border-tan">
-                    <Icon icon={I.plus} size={18} className="text-clay-dark" /> Add a new book
+                  <button type="button" onClick={() => { setBookDraft(emptyBook()); setBookCover(null); setBookFile(null); setActiveTab("books"); }} className="inline-flex items-center gap-2 border border-border px-4 py-3 text-left text-sm font-semibold hover:border-gold">
+                    <Icon icon={I.plus} size={18} className="text-gold-deep" /> Add a new book
                   </button>
-                  <a href="/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border border-border px-4 py-3 text-sm font-semibold hover:border-tan">
-                    <Icon icon={I.view} size={18} className="text-clay-dark" /> View the public website
+                  <a href="/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border border-border px-4 py-3 text-sm font-semibold hover:border-gold">
+                    <Icon icon={I.view} size={18} className="text-gold-deep" /> View the public website
                   </a>
                 </div>
                 <p className="mt-5 flex items-start gap-2 text-sm leading-relaxed text-muted-foreground">
-                  <Icon icon={I.info} size={18} className="mt-0.5 shrink-0 text-clay-dark" />
+                  <Icon icon={I.info} size={18} className="mt-0.5 shrink-0 text-gold-deep" />
                   Drafts stay hidden from visitors. Only published articles and books appear on the public site.
                 </p>
               </div>
@@ -496,7 +496,7 @@ const Admin = () => {
           <section aria-label="Consultation requests">
             <div className="mb-5 flex items-center justify-between gap-4">
               <div><h2 className="font-heading text-2xl font-bold">Consultation requests</h2><p className="mt-1 text-sm text-muted-foreground">Preferred times are submitted in East Africa Time. Confirm details directly with each client.</p></div>
-              <button onClick={() => window.location.reload()} className="inline-flex items-center gap-1.5 border border-border bg-background px-3 py-2 text-sm hover:border-tan"><Icon icon={I.refresh} size={18} /> Refresh</button>
+              <button onClick={() => window.location.reload()} className="inline-flex items-center gap-1.5 border border-border bg-background px-3 py-2 text-sm hover:border-gold"><Icon icon={I.refresh} size={18} /> Refresh</button>
             </div>
             <div className="mb-5 grid gap-3 sm:grid-cols-[1fr_220px]">
               <div className="relative">
@@ -514,7 +514,7 @@ const Admin = () => {
                 {shownBookings.map((booking) => (
                   <article key={booking.id} className="border border-border bg-background p-5 sm:p-6">
                     <div className="flex flex-wrap items-start justify-between gap-4">
-                      <div><h3 className="font-heading text-lg font-bold">{booking.name}</h3><p className="mt-1 text-sm text-muted-foreground">{booking.organization || "Independent"} · <a className="text-tan hover:underline" href={`mailto:${booking.email}`}>{booking.email}</a>{booking.phone && <> · <a className="text-tan hover:underline" href={`tel:${booking.phone}`}>{booking.phone}</a></>}</p></div>
+                      <div><h3 className="font-heading text-lg font-bold">{booking.name}</h3><p className="mt-1 text-sm text-muted-foreground">{booking.organization || "Independent"} · <a className="text-gold hover:underline" href={`mailto:${booking.email}`}>{booking.email}</a>{booking.phone && <> · <a className="text-gold hover:underline" href={`tel:${booking.phone}`}>{booking.phone}</a></>}</p></div>
                       <div className="flex items-center gap-2">
                         <select aria-label={`Status for ${booking.name}`} value={booking.status} onChange={(event) => void updateBooking(booking.id, event.target.value as BookingStatus)} className="rounded border border-border bg-background px-3 py-2 text-sm">
                           <option value="new">New</option><option value="confirmed">Confirmed</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option>
@@ -536,7 +536,7 @@ const Admin = () => {
         {activeTab === "blogs" && (
           <section className="grid items-start gap-8 xl:grid-cols-[minmax(0,1.1fr)_minmax(380px,0.9fr)]">
             <div>
-              <div className="mb-5 flex items-center justify-between gap-3"><div><h2 className="font-heading text-2xl font-bold">Blog posts</h2><p className="mt-1 text-sm text-muted-foreground">Edit articles, save drafts, or publish them to the website.</p></div><button onClick={() => { setBlogDraft(emptyBlog()); setBlogImage(null); }} className="inline-flex items-center gap-2 bg-tan px-4 py-2 text-sm font-semibold text-forest"><Icon icon={I.plus} size={20} /> New post</button></div>
+              <div className="mb-5 flex items-center justify-between gap-3"><div><h2 className="font-heading text-2xl font-bold">Blog posts</h2><p className="mt-1 text-sm text-muted-foreground">Edit articles, save drafts, or publish them to the website.</p></div><button onClick={() => { setBlogDraft(emptyBlog()); setBlogImage(null); }} className="inline-flex items-center gap-2 bg-gold px-4 py-2 text-sm font-semibold text-navy"><Icon icon={I.plus} size={20} /> New post</button></div>
               <div className="relative mb-4">
                 <Icon icon={I.search} size={18} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
                 <input type="search" value={postQuery} onChange={(e) => setPostQuery(e.target.value)} placeholder="Search articles…" aria-label="Search blog posts" className="w-full rounded border border-border bg-background py-2.5 pl-10 pr-3 text-sm" />
@@ -545,7 +545,7 @@ const Admin = () => {
                 {shownPosts.map((post) => (
                   <article key={post.id} className="flex flex-wrap items-center justify-between gap-4 border border-border bg-background p-4">
                     <div className="min-w-0"><h3 className="truncate font-semibold">{post.title}</h3><p className="mt-1 text-xs text-muted-foreground">{post.category} · {post.published ? "Published" : "Draft"}</p></div>
-                    <div className="flex items-center gap-2"><button onClick={() => startEditBlog(post)} className="border border-border px-3 py-2 text-sm hover:border-tan">Edit</button><button aria-label={`Delete ${post.title}`} onClick={() => void deletePost(post)} className="p-2 text-muted-foreground hover:text-destructive"><Icon icon={I.trash} size={20} /></button></div>
+                    <div className="flex items-center gap-2"><button onClick={() => startEditBlog(post)} className="border border-border px-3 py-2 text-sm hover:border-gold">Edit</button><button aria-label={`Delete ${post.title}`} onClick={() => void deletePost(post)} className="p-2 text-muted-foreground hover:text-destructive"><Icon icon={I.trash} size={20} /></button></div>
                   </article>
                 ))}
                 {shownPosts.length === 0 && <p className="border border-dashed border-border bg-background p-6 text-center text-muted-foreground">{posts.length === 0 ? "No posts in the database yet." : "No articles match that search."}</p>}
@@ -560,7 +560,7 @@ const Admin = () => {
               <label className="block text-sm font-medium">Cover image<input type="file" accept="image/jpeg,image/png,image/webp" onChange={(event) => setBlogImage(event.target.files?.[0] ?? null)} className="mt-1.5 block w-full text-sm file:mr-3 file:border-0 file:bg-cream-dark file:px-3 file:py-2" /></label>
               {blogDraft.cover_url && <img src={blogDraft.cover_url} alt="Current post cover" className="h-28 w-full object-cover" />}
               <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={blogDraft.published} onChange={(event) => setBlogDraft({ ...blogDraft, published: event.target.checked })} /> Publish this post</label>
-              <button disabled={busy} className="inline-flex w-full items-center justify-center gap-2 bg-tan px-5 py-3 font-semibold text-forest disabled:opacity-60"><Icon icon={I.save} size={20} />{busy ? "Saving…" : blogDraft.published ? "Save and publish" : "Save draft"}</button>
+              <button disabled={busy} className="inline-flex w-full items-center justify-center gap-2 bg-gold px-5 py-3 font-semibold text-navy disabled:opacity-60"><Icon icon={I.save} size={20} />{busy ? "Saving…" : blogDraft.published ? "Save and publish" : "Save draft"}</button>
             </form>
           </section>
         )}
@@ -568,7 +568,7 @@ const Admin = () => {
         {activeTab === "books" && (
           <section className="grid items-start gap-8 xl:grid-cols-[minmax(0,1.1fr)_minmax(380px,0.9fr)]">
             <div>
-              <div className="mb-5 flex items-center justify-between gap-3"><div><h2 className="font-heading text-2xl font-bold">Books</h2><p className="mt-1 text-sm text-muted-foreground">Manage store listings, cover art, and private PDF files.</p></div><button onClick={() => { setBookDraft(emptyBook()); setBookCover(null); setBookFile(null); }} className="inline-flex items-center gap-2 bg-tan px-4 py-2 text-sm font-semibold text-forest"><Icon icon={I.plus} size={20} /> New book</button></div>
+              <div className="mb-5 flex items-center justify-between gap-3"><div><h2 className="font-heading text-2xl font-bold">Books</h2><p className="mt-1 text-sm text-muted-foreground">Manage store listings, cover art, and private PDF files.</p></div><button onClick={() => { setBookDraft(emptyBook()); setBookCover(null); setBookFile(null); }} className="inline-flex items-center gap-2 bg-gold px-4 py-2 text-sm font-semibold text-navy"><Icon icon={I.plus} size={20} /> New book</button></div>
               <div className="relative mb-4">
                 <Icon icon={I.search} size={18} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
                 <input type="search" value={bookQuery} onChange={(e) => setBookQuery(e.target.value)} placeholder="Search books…" aria-label="Search books" className="w-full rounded border border-border bg-background py-2.5 pl-10 pr-3 text-sm" />
@@ -577,7 +577,7 @@ const Admin = () => {
                 {shownBooks.map((book) => (
                   <article key={book.id} className="flex flex-wrap items-center justify-between gap-4 border border-border bg-background p-4">
                     <div className="flex min-w-0 items-center gap-3">{(book.cover_url || book.cover) && <img src={book.cover_url || book.cover} alt="" className="h-14 w-11 object-cover" />}<div className="min-w-0"><h3 className="truncate font-semibold">{book.title}</h3><p className="mt-1 text-xs text-muted-foreground">KES {Number(book.price).toLocaleString()} · {book.published ? "Published" : "Draft"}</p></div></div>
-                    <div className="flex items-center gap-2">{book.file_path && <button onClick={() => void openBookFile(book.file_path!)} className="inline-flex items-center gap-1 border border-border px-3 py-2 text-sm hover:border-tan">PDF</button>}<button onClick={() => startEditBook(book)} className="border border-border px-3 py-2 text-sm hover:border-tan">Edit</button><button aria-label={`Delete ${book.title}`} onClick={() => void deleteBook(book)} className="p-2 text-muted-foreground hover:text-destructive"><Icon icon={I.trash} size={20} /></button></div>
+                    <div className="flex items-center gap-2">{book.file_path && <button onClick={() => void openBookFile(book.file_path!)} className="inline-flex items-center gap-1 border border-border px-3 py-2 text-sm hover:border-gold">PDF</button>}<button onClick={() => startEditBook(book)} className="border border-border px-3 py-2 text-sm hover:border-gold">Edit</button><button aria-label={`Delete ${book.title}`} onClick={() => void deleteBook(book)} className="p-2 text-muted-foreground hover:text-destructive"><Icon icon={I.trash} size={20} /></button></div>
                   </article>
                 ))}
                 {shownBooks.length === 0 && <p className="border border-dashed border-border bg-background p-6 text-center text-muted-foreground">{books.length === 0 ? "No books in the database yet." : "No books match that search."}</p>}
@@ -594,7 +594,7 @@ const Admin = () => {
               <label className="block text-sm font-medium">Optional PDF file<input type="file" accept="application/pdf,.pdf" onChange={(event) => setBookFile(event.target.files?.[0] ?? null)} className="mt-1.5 block w-full text-sm file:mr-3 file:border-0 file:bg-cream-dark file:px-3 file:py-2" /></label>
               {bookDraft.file_path && <p className="text-xs text-muted-foreground">A private PDF is attached. Leave this blank to keep it.</p>}
               <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={bookDraft.published} onChange={(event) => setBookDraft({ ...bookDraft, published: event.target.checked })} /> Publish this book</label>
-              <button disabled={busy} className="inline-flex w-full items-center justify-center gap-2 bg-tan px-5 py-3 font-semibold text-forest disabled:opacity-60"><Icon icon={I.upload} size={20} />{busy ? "Saving…" : bookDraft.published ? "Save and publish" : "Save draft"}</button>
+              <button disabled={busy} className="inline-flex w-full items-center justify-center gap-2 bg-gold px-5 py-3 font-semibold text-navy disabled:opacity-60"><Icon icon={I.upload} size={20} />{busy ? "Saving…" : bookDraft.published ? "Save and publish" : "Save draft"}</button>
             </form>
           </section>
         )}

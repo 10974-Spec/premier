@@ -44,7 +44,7 @@ const BookDetail = () => {
       <div className="pt-20">
         <section className="section-padding">
           <div className="wrap max-w-2xl">
-            <EmptyState icon="bookOpen" title="That book does not exist" text="It may have been moved or unpublished. Browse the bookstore instead." action={<Link to="/books" className="btn-forest">All books</Link>} />
+            <EmptyState icon="bookOpen" title="That book does not exist" text="It may have been moved or unpublished. Browse the bookstore instead." action={<Link to="/books" className="btn-navy">All books</Link>} />
           </div>
         </section>
       </div>
@@ -56,9 +56,9 @@ const BookDetail = () => {
 
   return (
     <div>
-      <section className="bg-forest pt-20 text-cream">
+      <section className="bg-navy pt-20 text-cream">
         <div className="wrap px-5 py-10 sm:px-8 md:px-12 lg:px-16">
-          <Link to="/books" className="inline-flex items-center gap-2 font-body text-sm font-bold uppercase tracking-wider text-tan hover:text-cream">
+          <Link to="/books" className="inline-flex items-center gap-2 font-body text-sm font-bold uppercase tracking-wider text-gold hover:text-cream">
             <Icon icon={I.arrowLeft} size={20} /> All books
           </Link>
         </div>
@@ -75,25 +75,25 @@ const BookDetail = () => {
           <AnimatedSection delay={0.1}>
             <p className="eyebrow">By {book.author}</p>
             <h1 className="mt-3 font-heading text-4xl font-bold leading-tight md:text-5xl">{book.title}</h1>
-            <div className="clay-rule mt-5" aria-hidden="true" />
+            <div className="gold-rule mt-5" aria-hidden="true" />
             <p className="mt-6 max-w-2xl font-body text-lg leading-relaxed text-muted-foreground">{book.description}</p>
 
             <div className="mt-8 grid gap-6 rounded-md bg-cream-dark p-6 sm:grid-cols-3">
               <div>
                 <p className="flex items-center gap-2 font-body text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                  <Icon icon={I.money} size={18} className="text-clay-dark" /> Price
+                  <Icon icon={I.money} size={18} className="text-gold-deep" /> Price
                 </p>
-                <p className="mt-1.5 font-heading text-2xl font-bold text-forest">{payment.currency} {book.price.toLocaleString()}</p>
+                <p className="mt-1.5 font-heading text-2xl font-bold text-navy">{payment.currency} {book.price.toLocaleString()}</p>
               </div>
               <div>
                 <p className="flex items-center gap-2 font-body text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                  <Icon icon={I.book} size={18} className="text-clay-dark" /> Formats
+                  <Icon icon={I.book} size={18} className="text-gold-deep" /> Formats
                 </p>
                 <p className="mt-1.5 font-body font-semibold">{(book.formats ?? ["Standard"]).join(" · ")}</p>
               </div>
               <div>
                 <p className="flex items-center gap-2 font-body text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                  <Icon icon={I.user} size={18} className="text-clay-dark" /> Author
+                  <Icon icon={I.user} size={18} className="text-gold-deep" /> Author
                 </p>
                 <p className="mt-1.5 font-body font-semibold">{book.author}</p>
               </div>
@@ -109,19 +109,19 @@ const BookDetail = () => {
               <div>
                 <span className="field-label" id="qty-label">Quantity</span>
                 <div className="flex items-stretch" role="group" aria-labelledby="qty-label">
-                  <button type="button" aria-label="Decrease quantity" disabled={quantity <= 1} onClick={() => setQuantity((q) => Math.max(1, q - 1))} className="rounded-l border border-input px-4 font-heading text-xl font-bold text-forest transition-colors hover:border-clay-dark disabled:opacity-40">−</button>
+                  <button type="button" aria-label="Decrease quantity" disabled={quantity <= 1} onClick={() => setQuantity((q) => Math.max(1, q - 1))} className="rounded-l border border-input px-4 font-heading text-xl font-bold text-navy transition-colors hover:border-gold-deep disabled:opacity-40">−</button>
                   <output aria-live="polite" className="flex flex-1 items-center justify-center border-y border-input font-body text-base font-bold">{quantity}</output>
-                  <button type="button" aria-label="Increase quantity" disabled={quantity >= 50} onClick={() => setQuantity((q) => Math.min(50, q + 1))} className="rounded-r border border-input px-4 font-heading text-xl font-bold text-forest transition-colors hover:border-clay-dark disabled:opacity-40">+</button>
+                  <button type="button" aria-label="Increase quantity" disabled={quantity >= 50} onClick={() => setQuantity((q) => Math.min(50, q + 1))} className="rounded-r border border-input px-4 font-heading text-xl font-bold text-navy transition-colors hover:border-gold-deep disabled:opacity-40">+</button>
                 </div>
               </div>
             </div>
 
             <div className="mt-7 flex flex-wrap items-center gap-4">
-              <button type="button" onClick={() => { setOrderBook(book); setOpen(true); }} className="btn-tan">
+              <button type="button" onClick={() => { setOrderBook(book); setOpen(true); }} className="btn-gold">
                 <Icon icon={I.bag} size={18} /> Order — {payment.currency} {total.toLocaleString()}
               </button>
               <p className="flex max-w-sm items-start gap-2 font-body text-sm leading-relaxed text-muted-foreground">
-                <Icon icon={I.info} size={18} className="mt-0.5 shrink-0 text-clay-dark" />
+                <Icon icon={I.info} size={18} className="mt-0.5 shrink-0 text-gold-deep" />
                 {paymentConfigured()
                   ? "Pay by M-Pesa in the next step, then send your confirmation for delivery."
                   : "Online M-Pesa checkout is being set up. Send the order by email and GLC will confirm availability, delivery and payment."}
@@ -135,7 +135,7 @@ const BookDetail = () => {
                 { icon: I.message, title: "Questions", text: `Email ${payment.contact.email} about formats, delivery or bulk orders.` },
               ].map((item) => (
                 <div key={item.title}>
-                  <Icon icon={item.icon} size={20} className="text-clay-dark" />
+                  <Icon icon={item.icon} size={20} className="text-gold-deep" />
                   <h3 className="mt-2.5 font-heading text-base font-bold">{item.title}</h3>
                   <p className="mt-1 font-body text-sm leading-relaxed text-muted-foreground">{item.text}</p>
                 </div>
@@ -151,7 +151,7 @@ const BookDetail = () => {
             <AnimatedSection>
               <p className="eyebrow">Keep reading</p>
               <h2 className="mt-3 font-heading text-3xl font-bold">More from the bookstore</h2>
-              <div className="clay-rule mt-4" aria-hidden="true" />
+              <div className="gold-rule mt-4" aria-hidden="true" />
             </AnimatedSection>
             <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {others.slice(0, 3).map((item, i) => (

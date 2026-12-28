@@ -1,6 +1,6 @@
 /**
  * Storyset illustrations (Amico style), recoloured to the GLC palette
- * (olive / deep green / cream / tan / burnt orange), background layer
+ * (navy / navy-light / gold / gold-light / cream), background layer
  * removed so they stand card-less on the page, bundled locally — see
  * docs/illustrations-storyset.md for sources and licence notes.
  * Attribution: "Illustrations by Storyset" in the site footer.

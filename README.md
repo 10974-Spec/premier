@@ -53,10 +53,11 @@ Honest fallbacks when services are not configured:
 
 ## Design system
 
-- Brand palette: olive `#606c38`, deep green `#283618`, cream `#fefae0`,
-  tan `#dda15e`, burnt orange `#bc6c25` (derived tints stay in family).
-  Fraunces headings, Public Sans body — self-hosted variable fonts
-  (latin subset woff2 in `public/fonts/`, preloaded, no Google Fonts).
+- Brand palette: original GLC dark blue + golden — navy `#0f1f3d`,
+  navy-light `#1f3051`, navy-dark `#071022`, gold `#d1af61`,
+  gold-light `#e2c98d`, gold-dark `#b8933d`, cream `#f8f6f2`, white.
+  Poppins 400/500/600/700 — self-hosted latin woff2 in `public/fonts/`,
+  preloaded, no Google Fonts.
 - Icons: Hugeicons Stroke Rounded only, via the central map in
   `src/components/icons.tsx` (stroke 1.8, no icon background shapes).
 - Illustrations: Storyset (Amico), recoloured to the palette, background

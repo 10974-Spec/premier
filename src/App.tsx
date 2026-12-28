@@ -47,7 +47,7 @@ const BackToTop = () => {
       type="button"
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
       aria-label="Back to top"
-      className="fixed bottom-6 right-6 z-40 rounded-full bg-forest p-3.5 text-tan shadow-xl transition-colors hover:bg-olive-dark"
+      className="fixed bottom-6 right-6 z-40 rounded-full bg-navy p-3.5 text-gold shadow-xl transition-colors hover:bg-steel-dark"
     >
       <Icon icon={I.arrowUpRight} size={20} className="-rotate-45" />
     </button>
@@ -56,7 +56,7 @@ const BackToTop = () => {
 
 const PageFallback = () => (
   <div className="flex min-h-[60vh] items-center justify-center pt-20" role="status" aria-label="Loading page">
-    <Icon icon={I.refresh} size={18} className="animate-spin text-clay-dark" />
+    <Icon icon={I.refresh} size={18} className="animate-spin text-gold-deep" />
   </div>
 );
 

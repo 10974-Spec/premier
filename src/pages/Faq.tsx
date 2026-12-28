@@ -140,16 +140,16 @@ const Faq = () => {
                   </button>
                 ))}
               </div>
-              <div className="mt-8 rounded-md bg-forest-light p-6 text-cream">
-                <Icon icon={I.message} size={18} className="text-tan" />
+              <div className="mt-8 rounded-md bg-navy-light p-6 text-cream">
+                <Icon icon={I.message} size={18} className="text-gold" />
                 <h2 className="mt-3 font-heading text-xl font-bold">Still unsure?</h2>
                 <p className="mt-2 font-body text-sm leading-relaxed text-cream/80">
                   A general consultation is the fastest way to get a straight answer for your situation.
                 </p>
-                <Link to="/booking?service=General%20Consultation" className="btn-tan mt-5 w-full">
+                <Link to="/booking?service=General%20Consultation" className="btn-gold mt-5 w-full">
                   Book a general consultation
                 </Link>
-                <Link to="/contact" className="mt-3 block text-center font-body text-sm font-semibold text-tan-light underline">
+                <Link to="/contact" className="mt-3 block text-center font-body text-sm font-semibold text-gold-light underline">
                   Or contact GLC
                 </Link>
               </div>
@@ -162,7 +162,7 @@ const Faq = () => {
                 icon="help"
                 title="No questions match that search"
                 text="Try a shorter term, or clear the topic filter."
-                action={<button type="button" className="btn-forest" onClick={() => { setQuery(""); setGroup("All"); }}>Clear search</button>}
+                action={<button type="button" className="btn-navy" onClick={() => { setQuery(""); setGroup("All"); }}>Clear search</button>}
               />
             ) : (
               <div className="divide-y divide-border border-y border-border">
@@ -179,12 +179,12 @@ const Faq = () => {
                           onClick={() => setOpen(isOpen ? null : index)}
                           className="flex w-full items-center gap-4 py-5 text-left"
                         >
-                          <Icon icon={I[faq.icon]} size={20} className="shrink-0 text-clay-dark" />
+                          <Icon icon={I[faq.icon]} size={20} className="shrink-0 text-gold-deep" />
                           <span className="flex-1">
                             <span className="block font-body text-xs font-bold uppercase tracking-wider text-muted-foreground">{faq.group}</span>
                             <span className="mt-0.5 block font-heading text-lg font-bold leading-snug">{faq.q}</span>
                           </span>
-                          <Icon icon={isOpen ? I.cancel : I.plus} size={20} className="shrink-0 text-clay-dark" />
+                          <Icon icon={isOpen ? I.cancel : I.plus} size={20} className="shrink-0 text-gold-deep" />
                         </button>
                       </h3>
                       {isOpen && (

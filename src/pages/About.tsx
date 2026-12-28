@@ -19,7 +19,7 @@ const About = () => {
         description="Churchill Okore Global Leadership Consulting helps organizations across Africa and beyond build the leaders their strategy demands."
         art={<LeadershipArt className="h-auto w-full" />}
       >
-        <Link to="/booking" className="btn-tan">Work with us <Icon icon={I.arrowRight} size={18} /></Link>
+        <Link to="/booking" className="btn-gold">Work with us <Icon icon={I.arrowRight} size={18} /></Link>
         <Link to="/services" className="btn-outline-light">Our services</Link>
       </PageHero>
 
@@ -31,7 +31,7 @@ const About = () => {
           <AnimatedSection delay={0.12}>
             <p className="eyebrow">Our story</p>
             <h2 className="mt-3 font-heading text-3xl font-bold leading-tight md:text-4xl">Great organizations are built by great leaders</h2>
-            <div className="clay-rule mt-5" aria-hidden="true" />
+            <div className="gold-rule mt-5" aria-hidden="true" />
             <div className="mt-6 space-y-4 font-body leading-relaxed text-muted-foreground">
               <p>
                 Churchill Okore GLC Consulting was founded with a clear purpose: to bridge the leadership
@@ -49,7 +49,7 @@ const About = () => {
               </p>
             </div>
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Link to="/contact" className="btn-forest">
+              <Link to="/contact" className="btn-navy">
                 Talk to GLC <Icon icon={I.arrowRight} size={20} />
               </Link>
               <Link to="/services" className="btn-outline">
@@ -83,7 +83,7 @@ const About = () => {
           ].map((pillar, i) => (
             <AnimatedSection key={pillar.title} delay={i * 0.08} className="h-full">
               <article className="card p-7">
-                <Icon icon={I[pillar.icon]} size={18} className="text-clay-dark" />
+                <Icon icon={I[pillar.icon]} size={18} className="text-gold-deep" />
                 <h3 className="mt-4 font-heading text-lg font-bold">{pillar.title}</h3>
                 <p className="mt-2 font-body text-sm leading-relaxed text-muted-foreground">{pillar.text}</p>
               </article>
@@ -96,7 +96,7 @@ const About = () => {
         <div className="wrap grid gap-6 md:grid-cols-2">
           <AnimatedSection className="h-full">
             <article className="card p-8">
-              <Icon icon={I.target} size={20} className="text-clay-dark" />
+              <Icon icon={I.target} size={20} className="text-gold-deep" />
               <h2 className="mt-4 font-heading text-2xl font-bold">Our mission</h2>
               <p className="mt-3 font-body leading-relaxed text-muted-foreground">
                 To empower leaders and transform organizations through innovative consulting solutions,
@@ -107,7 +107,7 @@ const About = () => {
           </AnimatedSection>
           <AnimatedSection delay={0.1} className="h-full">
             <article className="card p-8">
-              <Icon icon={I.eye} size={20} className="text-clay-dark" />
+              <Icon icon={I.eye} size={20} className="text-gold-deep" />
               <h2 className="mt-4 font-heading text-2xl font-bold">Our vision</h2>
               <p className="mt-3 font-body leading-relaxed text-muted-foreground">
                 To be a leading consulting firm in Africa and beyond, recognized for excellence in
@@ -127,7 +127,7 @@ const About = () => {
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
             {values.map((v, i) => (
               <AnimatedSection key={v.title} delay={i * 0.06}>
-                <Icon icon={I[v.icon]} size={18} className="text-clay-dark" />
+                <Icon icon={I[v.icon]} size={18} className="text-gold-deep" />
                 <h3 className="mt-3 font-heading text-lg font-bold">{v.title}</h3>
                 <p className="mt-1.5 font-body text-sm leading-relaxed text-muted-foreground">{v.text}</p>
               </AnimatedSection>
@@ -136,13 +136,13 @@ const About = () => {
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-forest text-cream">
+      <section className="relative overflow-hidden bg-navy text-cream">
         <img src={services1200} alt="" width={1200} height={675} loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-30" aria-hidden="true" />
         <div className="wrap relative grid items-center gap-12 px-5 py-16 sm:px-8 md:px-12 lg:grid-cols-2 lg:px-16 lg:py-24">
           <AnimatedSection>
             <p className="eyebrow-light">Our approach</p>
             <h2 className="mt-3 font-heading text-3xl font-bold leading-tight md:text-4xl">We don't just consult — we partner</h2>
-            <div className="clay-rule mt-5" aria-hidden="true" />
+            <div className="gold-rule mt-5" aria-hidden="true" />
             <p className="mt-6 max-w-xl font-body leading-relaxed text-cream/85">
               Our immersive approach involves deep engagement with your team, understanding your unique
               challenges, and co-creating solutions that deliver measurable, sustainable outcomes.
@@ -150,7 +150,7 @@ const About = () => {
             <ol className="mt-8 space-y-5">
               {engagementSteps.map((step, i) => (
                 <li key={step.title} className="flex gap-4">
-                  <Icon icon={I[step.icon]} size={20} className="mt-0.5 shrink-0 text-tan" />
+                  <Icon icon={I[step.icon]} size={20} className="mt-0.5 shrink-0 text-gold" />
                   <div>
                     <h3 className="font-heading text-lg font-bold">{i + 1}. {step.title}</h3>
                     <p className="mt-1 font-body text-sm leading-relaxed text-cream/75">{step.text}</p>

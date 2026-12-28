@@ -21,7 +21,7 @@ const Services = () => {
         description="Five disciplines, one goal: leaders and organizations performing at the level their strategy demands. Filter by discipline, or open a service for the full detail."
         art={<StrategyArt className="h-auto w-full" />}
       >
-        <Link to="/booking" className="btn-tan">Book a consultation <Icon icon={I.arrowRight} size={18} /></Link>
+        <Link to="/booking" className="btn-gold">Book a consultation <Icon icon={I.arrowRight} size={18} /></Link>
         <Link to="/faq" className="btn-outline-light">Read the FAQ</Link>
       </PageHero>
 
@@ -56,16 +56,16 @@ const Services = () => {
               <AnimatedSection key={s.slug}>
                 <article className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
                   <div className={i % 2 === 1 ? "lg:order-2" : ""}>
-                    <Icon icon={I[s.icon]} size={20} className="text-clay-dark" />
+                    <Icon icon={I[s.icon]} size={20} className="text-gold-deep" />
                     <h2 className="mt-4 font-heading text-3xl font-bold leading-tight">{s.title}</h2>
-                    <div className="clay-rule mt-4" aria-hidden="true" />
+                    <div className="gold-rule mt-4" aria-hidden="true" />
                     <p className="mt-5 font-body leading-relaxed text-muted-foreground">{s.description}</p>
                     <p className="mt-5 font-body text-sm">
                       <span className="font-bold text-foreground">Who it is for: </span>
                       <span className="text-muted-foreground">{s.whoFor.join(" · ")}</span>
                     </p>
                     <div className="mt-7 flex flex-wrap gap-3">
-                      <Link to={`/services/${s.slug}`} className="btn-forest">
+                      <Link to={`/services/${s.slug}`} className="btn-navy">
                         Full detail <Icon icon={I.arrowRight} size={20} />
                       </Link>
                       <Link to={`/booking?service=${encodeURIComponent(s.title)}`} className="btn-outline">
@@ -79,12 +79,12 @@ const Services = () => {
                     </div>
                     <div className="mt-5 rounded-md bg-cream-dark p-6">
                       <h3 className="flex items-center gap-2 font-heading text-sm font-bold uppercase tracking-wider">
-                        <Icon icon={I.checklist} size={20} className="text-clay-dark" /> What is included
+                        <Icon icon={I.checklist} size={20} className="text-gold-deep" /> What is included
                       </h3>
                       <ul className="mt-3 grid gap-2 sm:grid-cols-2">
                         {s.benefits.map((b) => (
                           <li key={b} className="flex items-start gap-2 font-body text-sm text-foreground/85">
-                            <Icon icon={I.checkCircle} size={18} className="mt-0.5 shrink-0 text-clay-dark" /> {b}
+                            <Icon icon={I.checkCircle} size={18} className="mt-0.5 shrink-0 text-gold-deep" /> {b}
                           </li>
                         ))}
                       </ul>
@@ -102,15 +102,15 @@ const Services = () => {
           <AnimatedSection>
             <p className="eyebrow text-center">Every engagement</p>
             <h2 className="mt-3 text-center font-heading text-3xl font-bold md:text-4xl">How the work runs</h2>
-            <div className="clay-rule mx-auto mt-5" aria-hidden="true" />
+            <div className="gold-rule mx-auto mt-5" aria-hidden="true" />
           </AnimatedSection>
           <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {engagementSteps.map((step, i) => (
               <AnimatedSection key={step.title} delay={i * 0.07}>
                 <li>
                   <div className="flex items-center gap-3">
-                    <Icon icon={I[step.icon]} size={18} className="text-clay-dark" />
-                    <span className="font-heading text-4xl font-bold text-forest/15" aria-hidden="true">{i + 1}</span>
+                    <Icon icon={I[step.icon]} size={18} className="text-gold-deep" />
+                    <span className="font-heading text-4xl font-bold text-navy/15" aria-hidden="true">{i + 1}</span>
                   </div>
                   <h3 className="mt-3 font-heading text-lg font-bold">{step.title}</h3>
                   <p className="mt-2 font-body text-sm leading-relaxed text-muted-foreground">{step.text}</p>

@@ -106,7 +106,7 @@ const Blog = () => {
                 action={
                   <button
                     type="button"
-                    className="btn-forest"
+                    className="btn-navy"
                     onClick={() => { setQuery(""); setCategory("All"); updateParams("", "All"); }}
                   >
                     Clear search and filters
@@ -134,11 +134,11 @@ const Blog = () => {
                     <div className="flex flex-col p-7 md:p-10">
                       <p className="eyebrow">Featured article</p>
                       <h2 className="mt-3 font-heading text-2xl font-bold leading-snug md:text-3xl">
-                        <Link to={`/blog/${featured.slug}`} className="hover:text-clay-dark">{featured.title}</Link>
+                        <Link to={`/blog/${featured.slug}`} className="hover:text-gold-deep">{featured.title}</Link>
                       </h2>
                       <div className="mt-4"><PostMeta post={featured} /></div>
                       <p className="mt-4 flex-1 font-body leading-relaxed text-muted-foreground">{featured.excerpt}</p>
-                      <Link to={`/blog/${featured.slug}`} className="btn-forest mt-7 self-start">
+                      <Link to={`/blog/${featured.slug}`} className="btn-navy mt-7 self-start">
                         Read the article <Icon icon={I.arrowRight} size={20} />
                       </Link>
                     </div>
@@ -161,7 +161,7 @@ const Blog = () => {
       <section className="section-padding bg-cream-dark">
         <AnimatedSection className="wrap">
           <div className="mx-auto max-w-2xl text-center">
-            <Icon icon={I.news} size={20} className="mx-auto text-clay-dark" />
+            <Icon icon={I.news} size={20} className="mx-auto text-gold-deep" />
             <h2 className="mt-4 font-heading text-3xl font-bold">Get insights by email</h2>
             <p className="mx-auto mt-3 max-w-xl font-body leading-relaxed text-muted-foreground">
               Ask to join the GLC insights list and new articles on leadership and strategy will come to
@@ -169,7 +169,7 @@ const Blog = () => {
             </p>
             <a
               href={mailtoLink(siteContact.email, "Subscribe to GLC insights", "Hello GLC team,\n\nPlease add me to the GLC insights mailing list.\n\nName: ")}
-              className="btn-tan mt-7"
+              className="btn-gold mt-7"
             >
               <Icon icon={I.mail} size={18} /> Subscribe by email
             </a>

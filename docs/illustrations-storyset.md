@@ -10,14 +10,14 @@ Do not remove that credit unless a paid Storyset/Flaticon licence that waives
 attribution is in place. Illustrations must not be resold or redistributed as
 stock, or used as a logo/trademark.
 
-**Recolouring (2026-12-28 palette):** olive `#606c38`, deep green `#283618`,
-cream `#fefae0`, tan `#dda15e`, burnt orange `#bc6c25`. Storyset's accent →
-tan; slate clothing → olive / burnt orange / derived light olive `#8a9a5b`;
-background greys → derived warm tints (`#f3e9c8` … `#d9bd78`); whites →
-cream. Skin tones and hair colours kept natural as drawn. The Storyset
+**Recolouring (original GLC palette, restored 2026-12-28):** navy `#0f1f3d`,
+navy-light `#1f3051`, gold `#d1af61`, gold-light `#e2c98d`, cream `#f8f6f2`.
+Accent/clothing → gold / navy / navy-light / derived steel-light `#7d97b8`;
+background greys → derived pale gold tints (`#f3ecd9` … `#e2c98d`); whites →
+cream/white. Skin tones and hair colours kept natural as drawn. The Storyset
 background layer (backdrop ellipse/oval) is removed from every SVG and no
 card/panel wraps the illustrations — they stand directly on the page,
-readable on both deep-green and cream sections.
+readable on both navy and cream sections.
 
 | Slot (component) | Storyset illustration | Source |
 | --- | --- | --- |

@@ -53,7 +53,7 @@ export const OrderDialog = ({ book, open, onOpenChange, quantity = 1, format }: 
         type="button"
         onClick={() => void copy(label, value)}
         aria-label={`Copy ${label}`}
-        className="shrink-0 rounded border border-border p-2.5 text-forest transition-colors hover:border-clay-dark hover:text-clay-dark"
+        className="shrink-0 rounded border border-border p-2.5 text-navy transition-colors hover:border-gold-deep hover:text-gold-deep"
       >
         <Icon icon={copied === label ? I.tick : I.copy} size={18} />
       </button>
@@ -75,7 +75,7 @@ export const OrderDialog = ({ book, open, onOpenChange, quantity = 1, format }: 
 
         <div className="mt-2 rounded-md bg-cream-dark p-5">
           <p className="font-body text-xs font-semibold uppercase tracking-wider text-muted-foreground">Total due</p>
-          <p className="mt-1 font-heading text-3xl font-bold text-forest">
+          <p className="mt-1 font-heading text-3xl font-bold text-navy">
             {payment.currency} {total.toLocaleString()}
           </p>
           {quantity > 1 && (
@@ -95,7 +95,7 @@ export const OrderDialog = ({ book, open, onOpenChange, quantity = 1, format }: 
             </div>
             <div className="mt-4 rounded-md bg-cream-dark p-4">
               <p className="flex items-center gap-2 font-heading text-sm font-bold text-foreground">
-                <Icon icon={I.checklist} size={18} className="text-clay-dark" /> How to pay
+                <Icon icon={I.checklist} size={18} className="text-gold-deep" /> How to pay
               </p>
               <ol className="mt-2 list-decimal space-y-1 pl-5 font-body text-sm text-muted-foreground">
                 <li>Open M-Pesa, then Lipa na M-Pesa, then {payment.mpesa.type}.</li>
@@ -107,9 +107,9 @@ export const OrderDialog = ({ book, open, onOpenChange, quantity = 1, format }: 
             </div>
           </>
         ) : (
-          <div className="mt-2 rounded-md border border-tan/50 bg-cream-dark p-4" role="note">
+          <div className="mt-2 rounded-md border border-gold/50 bg-cream-dark p-4" role="note">
             <p className="flex items-start gap-2.5 font-body text-sm leading-relaxed text-foreground">
-              <Icon icon={I.info} size={20} className="mt-0.5 shrink-0 text-clay-dark" />
+              <Icon icon={I.info} size={20} className="mt-0.5 shrink-0 text-gold-deep" />
               <span>
                 Online M-Pesa checkout is being set up, so we are not showing payment numbers yet.
                 Send the order below by email and GLC will confirm availability, delivery and how to pay.
@@ -124,7 +124,7 @@ export const OrderDialog = ({ book, open, onOpenChange, quantity = 1, format }: 
             {configured ? "After paying, send your confirmation:" : "Send your order:"}
           </p>
           <div className="grid gap-2 sm:grid-cols-2">
-            <a href={mailtoLink(payment.contact.email, `Book order: ${book.title}`, orderSummary)} className="btn-tan">
+            <a href={mailtoLink(payment.contact.email, `Book order: ${book.title}`, orderSummary)} className="btn-gold">
               <Icon icon={I.mail} size={18} /> Email order
             </a>
             <button type="button" onClick={() => void copy("Order details", orderSummary)} className="btn-outline">

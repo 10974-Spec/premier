@@ -69,23 +69,21 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
-        forest: {
-          DEFAULT: "hsl(var(--forest))",
-          light: "hsl(var(--forest-light))",
-          deep: "hsl(var(--forest-deep))",
+        navy: {
+          DEFAULT: "hsl(var(--navy))",
+          light: "hsl(var(--navy-light))",
+          dark: "hsl(var(--navy-dark))",
         },
-        olive: {
-          DEFAULT: "hsl(var(--olive))",
-          dark: "hsl(var(--olive-dark))",
-          light: "hsl(var(--olive-light))",
+        steel: {
+          DEFAULT: "hsl(var(--steel))",
+          dark: "hsl(var(--steel-dark))",
+          light: "hsl(var(--steel-light))",
         },
-        tan: {
-          DEFAULT: "hsl(var(--tan))",
-          light: "hsl(var(--tan-light))",
-        },
-        clay: {
-          DEFAULT: "hsl(var(--clay))",
-          dark: "hsl(var(--clay-dark))",
+        gold: {
+          DEFAULT: "hsl(var(--gold))",
+          light: "hsl(var(--gold-light))",
+          dark: "hsl(var(--gold-dark))",
+          deep: "hsl(var(--gold-deep))",
         },
         cream: {
           DEFAULT: "hsl(var(--cream))",

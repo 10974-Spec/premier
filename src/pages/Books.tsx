@@ -46,7 +46,7 @@ const Books = () => {
         art={<BooksArt className="h-auto w-full" />}
       >
         <span className="inline-flex items-center gap-2 font-body text-sm text-cream/80">
-          <Icon icon={I.money} size={20} className="text-tan" />
+          <Icon icon={I.money} size={20} className="text-gold" />
           {paymentConfigured() ? "Pay by M-Pesa, then send your confirmation." : "Order by email — GLC confirms availability and payment."}
         </span>
       </PageHero>
@@ -98,7 +98,7 @@ const Books = () => {
             <LoadingState label="Loading books…" />
           ) : books.length === 0 ? (
             <div className="mt-12">
-              <EmptyState icon="bookOpen" title="No books available yet" text="New titles will appear here as they are published. Meanwhile, explore GLC's services and insights." action={<Link to="/services" className="btn-forest">Explore services</Link>} />
+              <EmptyState icon="bookOpen" title="No books available yet" text="New titles will appear here as they are published. Meanwhile, explore GLC's services and insights." action={<Link to="/services" className="btn-navy">Explore services</Link>} />
             </div>
           ) : shown.length === 0 ? (
             <div className="mt-12">
@@ -106,7 +106,7 @@ const Books = () => {
                 icon="search"
                 title="No books match that search"
                 text="Try a shorter search term, or clear the format filter."
-                action={<button type="button" className="btn-forest" onClick={() => { setQuery(""); setFormat("All"); }}>Clear search and filters</button>}
+                action={<button type="button" className="btn-navy" onClick={() => { setQuery(""); setFormat("All"); }}>Clear search and filters</button>}
               />
             </div>
           ) : (
@@ -132,7 +132,7 @@ const Books = () => {
                 { icon: I.checkCircle, title: "3. Confirm and receive", text: paymentConfigured() ? "Send your M-Pesa confirmation by email or WhatsApp so GLC can deliver your copy." : "GLC replies to confirm your order, delivery for paperback, or email delivery for eBook." },
               ].map((step) => (
                 <div key={step.title}>
-                  <Icon icon={step.icon} size={18} className="text-clay-dark" />
+                  <Icon icon={step.icon} size={18} className="text-gold-deep" />
                   <h3 className="mt-3 font-heading text-lg font-bold">{step.title}</h3>
                   <p className="mt-1.5 font-body text-sm leading-relaxed text-muted-foreground">{step.text}</p>
                 </div>

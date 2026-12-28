@@ -118,17 +118,17 @@ const LegalPage = ({ kind }: { kind: "privacy" | "terms" }) => {
               <ul className="mt-4 space-y-2.5">
                 {sections.map((s) => (
                   <li key={s.heading}>
-                    <a href={`#${s.heading.toLowerCase().replace(/[^a-z]+/g, "-")}`} className="flex items-center gap-2.5 font-body text-sm font-semibold text-forest hover:text-clay-dark">
-                      <Icon icon={I[s.icon]} size={18} className="shrink-0 text-clay-dark" /> {s.heading}
+                    <a href={`#${s.heading.toLowerCase().replace(/[^a-z]+/g, "-")}`} className="flex items-center gap-2.5 font-body text-sm font-semibold text-navy hover:text-gold-deep">
+                      <Icon icon={I[s.icon]} size={18} className="shrink-0 text-gold-deep" /> {s.heading}
                     </a>
                   </li>
                 ))}
               </ul>
               <div className="mt-6 border-t border-border pt-5 font-body text-sm text-muted-foreground">
                 {isPrivacy ? (
-                  <p>See also our <Link to="/terms" className="font-semibold text-clay-dark underline">terms of use</Link>.</p>
+                  <p>See also our <Link to="/terms" className="font-semibold text-gold-deep underline">terms of use</Link>.</p>
                 ) : (
-                  <p>See also our <Link to="/privacy" className="font-semibold text-clay-dark underline">privacy policy</Link>.</p>
+                  <p>See also our <Link to="/privacy" className="font-semibold text-gold-deep underline">privacy policy</Link>.</p>
                 )}
               </div>
             </nav>
@@ -138,7 +138,7 @@ const LegalPage = ({ kind }: { kind: "privacy" | "terms" }) => {
               {sections.map((s) => (
                 <section key={s.heading} id={s.heading.toLowerCase().replace(/[^a-z]+/g, "-")} className="scroll-mt-28">
                   <h2 className="flex items-center gap-3 font-heading text-2xl font-bold">
-                    <Icon icon={I[s.icon]} size={20} className="shrink-0 text-clay-dark" /> {s.heading}
+                    <Icon icon={I[s.icon]} size={20} className="shrink-0 text-gold-deep" /> {s.heading}
                   </h2>
                   {s.paragraphs.map((p, i) => (
                     <p key={i} className="mt-3 max-w-3xl font-body leading-relaxed text-muted-foreground">{p}</p>

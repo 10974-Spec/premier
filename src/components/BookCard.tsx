@@ -8,11 +8,11 @@ export const BookCover = ({ book, className = "aspect-[3/4] w-full object-cover"
   book.cover ? (
     <img src={book.cover} alt={`Cover of ${book.title}`} width={480} height={640} loading="lazy" className={className} />
   ) : (
-    <div className={`flex flex-col overflow-hidden bg-forest-light ${className}`} role="img" aria-label={`Cover illustration for ${book.title}`}>
+    <div className={`flex flex-col overflow-hidden bg-navy-light ${className}`} role="img" aria-label={`Cover illustration for ${book.title}`}>
       <BooksArt className="h-auto w-full shrink-0" title="" />
-      <div className="flex flex-1 flex-col justify-end bg-forest p-4">
+      <div className="flex flex-1 flex-col justify-end bg-navy p-4">
         <p className="font-heading text-base font-bold leading-snug text-cream">{book.title}</p>
-        <p className="mt-0.5 font-body text-xs font-semibold uppercase tracking-wider text-tan">{book.author}</p>
+        <p className="mt-0.5 font-body text-xs font-semibold uppercase tracking-wider text-gold">{book.author}</p>
       </div>
     </div>
   );
@@ -24,9 +24,9 @@ export const BookCard = ({ book, onOrder }: { book: Book; onOrder: (book: Book) 
     </Link>
     <div className="flex flex-1 flex-col p-6">
       <h3 className="font-heading text-lg font-bold leading-snug">
-        <Link to={`/books/${book.slug}`} className="hover:text-clay-dark">{book.title}</Link>
+        <Link to={`/books/${book.slug}`} className="hover:text-gold-deep">{book.title}</Link>
       </h3>
-      <p className="mt-1 font-body text-xs font-bold uppercase tracking-[0.16em] text-clay-dark">By {book.author}</p>
+      <p className="mt-1 font-body text-xs font-bold uppercase tracking-[0.16em] text-gold-deep">By {book.author}</p>
       <p className="mt-3 line-clamp-3 flex-1 font-body text-sm leading-relaxed text-muted-foreground">{book.description}</p>
       {(book.formats ?? []).length > 0 && (
         <div className="mt-4 flex flex-wrap gap-1.5">
@@ -38,12 +38,12 @@ export const BookCard = ({ book, onOrder }: { book: Book; onOrder: (book: Book) 
         </div>
       )}
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-5">
-        <span className="font-heading text-xl font-bold text-forest">
+        <span className="font-heading text-xl font-bold text-navy">
           {payment.currency} {book.price.toLocaleString()}
         </span>
         <div className="flex gap-2">
           <Link to={`/books/${book.slug}`} className="btn-outline">Details</Link>
-          <button type="button" onClick={() => onOrder(book)} className="btn-tan">
+          <button type="button" onClick={() => onOrder(book)} className="btn-gold">
             <Icon icon={I.bag} size={20} /> Order
           </button>
         </div>

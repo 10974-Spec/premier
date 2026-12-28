@@ -77,7 +77,7 @@ const Booking = () => {
           <AnimatedSection>
             {result ? (
               <div className="rounded-md border border-border bg-cream-dark/70 p-7 md:p-10" role="status">
-                <Icon icon={result === "supabase" ? I.checkCircle : I.info} size={20} className="text-clay-dark" />
+                <Icon icon={result === "supabase" ? I.checkCircle : I.info} size={20} className="text-gold-deep" />
                 <h2 className="mt-4 font-heading text-3xl font-bold">
                   {result === "supabase" ? "Request received" : "One more step to send it"}
                 </h2>
@@ -97,7 +97,7 @@ const Booking = () => {
                     <div className="mt-6 flex flex-wrap gap-3">
                       <a
                         href={mailtoLink(siteContact.email, `Consultation request — ${form.service}`, summary)}
-                        className="btn-tan"
+                        className="btn-gold"
                       >
                         <Icon icon={I.mail} size={18} /> Email this request to GLC
                       </a>
@@ -119,17 +119,17 @@ const Booking = () => {
                   <button type="button" className="btn-outline" onClick={() => { setResult(null); setForm(emptyForm); }}>
                     Make another request
                   </button>
-                  <Link to="/services" className="btn-forest">Explore services</Link>
+                  <Link to="/services" className="btn-navy">Explore services</Link>
                 </div>
               </div>
             ) : (
               <form onSubmit={handleSubmit} noValidate className="rounded-md border border-border bg-background p-6 shadow-sm md:p-9">
                 <h2 className="flex items-center gap-2.5 font-heading text-2xl font-bold">
-                  <Icon icon={I.calendarCheck} size={20} className="text-clay-dark" /> Consultation request
+                  <Icon icon={I.calendarCheck} size={20} className="text-gold-deep" /> Consultation request
                 </h2>
                 {!connected && (
                   <p className="mt-4 flex items-start gap-2.5 rounded-md bg-cream-dark p-4 font-body text-sm leading-relaxed text-muted-foreground" role="note">
-                    <Icon icon={I.info} size={20} className="mt-0.5 shrink-0 text-clay-dark" />
+                    <Icon icon={I.info} size={20} className="mt-0.5 shrink-0 text-gold-deep" />
                     Online booking is being connected. Fill this in and you will get a pre-filled email to
                     send to GLC — nothing is submitted silently.
                   </p>
@@ -191,12 +191,12 @@ const Booking = () => {
                     {fieldError("message")}
                   </div>
                 </div>
-                <button type="submit" disabled={submitting} className="btn-tan mt-6 w-full py-3.5 sm:w-auto sm:px-9">
+                <button type="submit" disabled={submitting} className="btn-gold mt-6 w-full py-3.5 sm:w-auto sm:px-9">
                   <Icon icon={I.send} size={18} /> {submitting ? "Sending…" : "Request consultation"}
                 </button>
                 <p className="mt-4 font-body text-xs leading-relaxed text-muted-foreground">
                   Preferred times are in East Africa Time and are confirmed by GLC before the appointment.
-                  See our <Link to="/privacy" className="font-semibold text-clay-dark underline">privacy policy</Link> for
+                  See our <Link to="/privacy" className="font-semibold text-gold-deep underline">privacy policy</Link> for
                   how your details are used.
                 </p>
               </form>
@@ -205,7 +205,7 @@ const Booking = () => {
 
           <AnimatedSection delay={0.1}>
             <aside className="space-y-6 lg:sticky lg:top-28">
-              <div className="rounded-md bg-forest-light p-7 text-cream">
+              <div className="rounded-md bg-navy-light p-7 text-cream">
                 <h2 className="font-heading text-xl font-bold">What happens next</h2>
                 <ol className="mt-5 space-y-5">
                   {[
@@ -215,7 +215,7 @@ const Booking = () => {
                     { icon: I.agreement, title: "You get a clear next step", text: "A tailored engagement proposal — or an honest steer if GLC is not the right fit." },
                   ].map((step, i) => (
                     <li key={step.title} className="flex gap-3.5">
-                      <Icon icon={step.icon} size={20} className="mt-0.5 shrink-0 text-tan" />
+                      <Icon icon={step.icon} size={20} className="mt-0.5 shrink-0 text-gold" />
                       <div>
                         <h3 className="font-heading text-base font-bold">{i + 1}. {step.title}</h3>
                         <p className="mt-0.5 font-body text-sm leading-relaxed text-cream/75">{step.text}</p>
@@ -226,10 +226,10 @@ const Booking = () => {
               </div>
               <div className="rounded-md border border-border p-6">
                 <h3 className="flex items-center gap-2.5 font-heading text-lg font-bold">
-                  <Icon icon={I.mail} size={20} className="text-clay-dark" /> Prefer email?
+                  <Icon icon={I.mail} size={20} className="text-gold-deep" /> Prefer email?
                 </h3>
                 <p className="mt-2 font-body text-sm leading-relaxed text-muted-foreground">
-                  Write to <a href={`mailto:${siteContact.email}`} className="font-semibold text-clay-dark underline">{siteContact.email}</a> —
+                  Write to <a href={`mailto:${siteContact.email}`} className="font-semibold text-gold-deep underline">{siteContact.email}</a> —
                   GLC is based in {siteContact.location} and works across Africa and beyond.
                 </p>
                 <Link to="/faq" className="text-link mt-4">Booking FAQ <Icon icon={I.arrowRight} size={20} /></Link>

@@ -50,7 +50,7 @@ const Contact = () => {
         description="Questions about consulting, coaching or books — or ready to talk about your organization? Email us, send the form below, or book a consultation directly."
         art={<ContactArt className="h-auto w-full" />}
       >
-        <Link to="/booking" className="btn-tan"><Icon icon={I.calendarCheck} size={18} /> Book a consultation</Link>
+        <Link to="/booking" className="btn-gold"><Icon icon={I.calendarCheck} size={18} /> Book a consultation</Link>
         <a href={`mailto:${siteContact.email}`} className="btn-outline-light"><Icon icon={I.mail} size={18} /> {siteContact.email}</a>
       </PageHero>
 
@@ -58,23 +58,23 @@ const Contact = () => {
         <div className="wrap grid items-start gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
           <AnimatedSection>
             <h2 className="font-heading text-3xl font-bold">Contact details</h2>
-            <div className="clay-rule mt-4" aria-hidden="true" />
+            <div className="gold-rule mt-4" aria-hidden="true" />
             <ul className="mt-8 space-y-7">
               <li className="flex gap-4">
-                <Icon icon={I.mail} size={20} className="mt-0.5 shrink-0 text-clay-dark" />
+                <Icon icon={I.mail} size={20} className="mt-0.5 shrink-0 text-gold-deep" />
                 <div>
                   <h3 className="font-heading text-lg font-bold">Email</h3>
-                  <a href={`mailto:${siteContact.email}`} className="font-body font-semibold text-clay-dark underline">{siteContact.email}</a>
-                  <button type="button" onClick={() => void copyEmail(siteContact.email)} className="ml-3 inline-flex items-center gap-1 font-body text-sm font-semibold text-muted-foreground hover:text-forest">
+                  <a href={`mailto:${siteContact.email}`} className="font-body font-semibold text-gold-deep underline">{siteContact.email}</a>
+                  <button type="button" onClick={() => void copyEmail(siteContact.email)} className="ml-3 inline-flex items-center gap-1 font-body text-sm font-semibold text-muted-foreground hover:text-navy">
                     <Icon icon={I.copy} size={18} /> Copy
                   </button>
                   <p className="mt-1 font-body text-sm text-muted-foreground">
-                    Book orders: <a href={`mailto:${siteContact.booksEmail}`} className="font-semibold text-clay-dark underline">{siteContact.booksEmail}</a>
+                    Book orders: <a href={`mailto:${siteContact.booksEmail}`} className="font-semibold text-gold-deep underline">{siteContact.booksEmail}</a>
                   </p>
                 </div>
               </li>
               <li className="flex gap-4">
-                <Icon icon={I.location} size={20} className="mt-0.5 shrink-0 text-clay-dark" />
+                <Icon icon={I.location} size={20} className="mt-0.5 shrink-0 text-gold-deep" />
                 <div>
                   <h3 className="font-heading text-lg font-bold">Office</h3>
                   <p className="font-body font-semibold">{siteContact.location}</p>
@@ -82,7 +82,7 @@ const Contact = () => {
                 </div>
               </li>
               <li className="flex gap-4">
-                <Icon icon={I.calendarCheck} size={20} className="mt-0.5 shrink-0 text-clay-dark" />
+                <Icon icon={I.calendarCheck} size={20} className="mt-0.5 shrink-0 text-gold-deep" />
                 <div>
                   <h3 className="font-heading text-lg font-bold">Consultations</h3>
                   <p className="font-body text-sm leading-relaxed text-muted-foreground">
@@ -93,7 +93,7 @@ const Contact = () => {
                 </div>
               </li>
               <li className="flex gap-4">
-                <Icon icon={I.help} size={20} className="mt-0.5 shrink-0 text-clay-dark" />
+                <Icon icon={I.help} size={20} className="mt-0.5 shrink-0 text-gold-deep" />
                 <div>
                   <h3 className="font-heading text-lg font-bold">Before you write</h3>
                   <p className="font-body text-sm leading-relaxed text-muted-foreground">
@@ -121,10 +121,10 @@ const Contact = () => {
           <AnimatedSection delay={0.1}>
             <form onSubmit={handleSubmit} noValidate className="rounded-md border border-border bg-cream-dark/60 p-6 md:p-9">
               <h2 className="flex items-center gap-2.5 font-heading text-2xl font-bold">
-                <Icon icon={I.send} size={18} className="text-clay-dark" /> Send a message
+                <Icon icon={I.send} size={18} className="text-gold-deep" /> Send a message
               </h2>
               <p className="mt-3 flex items-start gap-2.5 font-body text-sm leading-relaxed text-muted-foreground" role="note">
-                <Icon icon={I.info} size={18} className="mt-0.5 shrink-0 text-clay-dark" />
+                <Icon icon={I.info} size={18} className="mt-0.5 shrink-0 text-gold-deep" />
                 This form opens your own email app with the message addressed and ready — you press send
                 there, so nothing is submitted behind your back.
               </p>
@@ -149,7 +149,7 @@ const Contact = () => {
                   {form.topic === "Book order" && (
                     <p className="mt-2 font-body text-sm text-muted-foreground">
                       Book orders go to {siteContact.booksEmail}. You can also order from the{" "}
-                      <Link to="/books" className="font-semibold text-clay-dark underline">bookstore</Link>.
+                      <Link to="/books" className="font-semibold text-gold-deep underline">bookstore</Link>.
                     </p>
                   )}
                 </div>
@@ -161,12 +161,12 @@ const Contact = () => {
                   {errors.message && <p className="field-error" role="alert"><Icon icon={I.alert} size={20} /> {errors.message}</p>}
                 </div>
               </div>
-              <button type="submit" className="btn-tan mt-6 px-8 py-3.5">
+              <button type="submit" className="btn-gold mt-6 px-8 py-3.5">
                 <Icon icon={I.mail} size={18} /> Compose email to GLC
               </button>
               {composed && (
-                <p className="mt-4 flex items-center gap-2 font-body text-sm font-semibold text-forest" role="status">
-                  <Icon icon={I.checkCircle} size={18} className="text-clay-dark" />
+                <p className="mt-4 flex items-center gap-2 font-body text-sm font-semibold text-navy" role="status">
+                  <Icon icon={I.checkCircle} size={18} className="text-gold-deep" />
                   Email composed — press send in your email app to deliver it.
                 </p>
               )}

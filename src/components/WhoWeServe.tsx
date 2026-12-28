@@ -47,10 +47,10 @@ const WhoWeServe = ({ className = "" }: { className?: string }) => (
                 </div>
                 <div className="flex flex-1 flex-col px-7 pb-7 pt-2">
                   <h3 className="flex items-center gap-2.5 font-heading text-xl font-bold leading-snug tracking-normal">
-                    <Icon icon={I[a.icon]} size={20} className="shrink-0 text-clay-dark" />
+                    <Icon icon={I[a.icon]} size={20} className="shrink-0 text-gold-deep" />
                     {a.label}
                   </h3>
-                  <div className="clay-rule mt-4" aria-hidden="true" />
+                  <div className="gold-rule mt-4" aria-hidden="true" />
                   <p className="mt-4 font-body text-sm leading-relaxed text-muted-foreground">
                     {a.description}
                   </p>
@@ -60,7 +60,7 @@ const WhoWeServe = ({ className = "" }: { className?: string }) => (
                         key={f.label}
                         className="flex items-start gap-2.5 font-body text-sm font-medium text-foreground/85"
                       >
-                        <Icon icon={I[f.icon]} size={18} className="mt-0.5 shrink-0 text-clay-dark" />
+                        <Icon icon={I[f.icon]} size={18} className="mt-0.5 shrink-0 text-gold-deep" />
                         {f.label}
                       </li>
                     ))}
