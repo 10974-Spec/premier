@@ -1,12 +1,15 @@
 import PageHeader from "@/components/PageHeader";
 import { Link } from "react-router-dom";
-import { ArrowRight, Eye, Target } from "lucide-react";
+import { I, Icon } from "@/components/icons";
+import { usePageTitle } from "@/lib/usePageTitle";
 import AnimatedSection from "@/components/AnimatedSection";
 import SectionHeading from "@/components/SectionHeading";
-import aboutImg from "@/assets/about-preview.jpg";
-import servicesBg from "@/assets/services-bg.jpg";
+import aboutImg from "@/assets/about-preview.webp";
+import servicesBg from "@/assets/services-bg.webp";
 
-const About = () => (
+const About = () => {
+  usePageTitle("About");
+  return (
   <div>
     {/* Hero Banner */}
     <PageHeader label="About Us" title={<>Our <span className="text-gold">Story & Mission</span></>} intro="Building the next generation of transformational leaders across Africa and beyond." />
@@ -34,9 +37,7 @@ const About = () => (
       <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-12">
         <AnimatedSection>
           <div className="h-full rounded-3xl border-t-4 border-gold bg-background p-10 md:p-14">
-            <div className="w-14 h-14 rounded-3xl gold-gradient flex items-center justify-center mb-6">
-              <Target className="h-8 w-8 text-navy-dark" aria-hidden="true" />
-            </div>
+            <Icon icon={I.target} size={36} className="mb-6 text-gold-dark" />
             <h3 className="font-heading text-3xl font-normal text-foreground mb-4">Our Mission</h3>
             <p className="font-body text-muted-foreground leading-relaxed">
               To empower leaders and transform organizations through innovative consulting solutions, strategic guidance, and transformational coaching that drives sustainable growth and creates lasting impact across industries and communities.
@@ -45,9 +46,7 @@ const About = () => (
         </AnimatedSection>
         <AnimatedSection delay={0.15}>
           <div className="h-full rounded-3xl border-t-4 border-gold bg-background p-10 md:p-14">
-            <div className="w-14 h-14 rounded-3xl gold-gradient flex items-center justify-center mb-6">
-              <Eye className="h-8 w-8 text-navy-dark" aria-hidden="true" />
-            </div>
+            <Icon icon={I.eye} size={36} className="mb-6 text-gold-dark" />
             <h3 className="font-heading text-3xl font-normal text-foreground mb-4">Our Vision</h3>
             <p className="font-body text-muted-foreground leading-relaxed">
               To be the leading consulting firm in Africa and beyond, recognized for excellence in leadership development, organizational transformation, and business strategy — setting the global standard for impactful consulting.
@@ -70,13 +69,14 @@ const About = () => (
           <p className="font-body text-primary-foreground/70 leading-relaxed mb-8">
             We don't just consult — we partner. Our immersive approach involves deep engagement with your team, understanding your unique challenges, and co-creating solutions that deliver measurable, sustainable outcomes.
           </p>
-          <Link to="/contact" className="inline-flex items-center gap-2 text-gold font-body font-semibold text-sm uppercase tracking-wider hover:gap-3 transition-all">
-            Work With Us <ArrowRight size={16} />
+          <Link to="/booking" className="inline-flex items-center gap-2 text-gold font-body font-semibold text-sm uppercase tracking-wider hover:gap-3 transition-all">
+            Work With Us <Icon icon={I.arrowRight} size={16} />
           </Link>
         </AnimatedSection>
       </div>
     </section>
   </div>
-);
+  );
+};
 
 export default About;

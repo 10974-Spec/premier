@@ -1,12 +1,11 @@
 import { ReactNode } from "react";
 import Globe from "@/components/Globe";
-import heroBg from "@/assets/hero-bg.jpg";
 
 // Same opening screen as the home page.
 const PageHeader = ({ label, title, intro }: { label: string; title: ReactNode; intro: string }) => (
   <header className="relative flex min-h-screen items-center overflow-hidden bg-navy-dark pb-12 pt-28">
     <div className="absolute inset-0">
-      <img src={heroBg} alt="" className="kenburns h-full w-full object-cover opacity-25" />
+      <img src="/images/hero.webp" alt="" className="kenburns h-full w-full object-cover opacity-25" />
       <div className="absolute inset-0 bg-gradient-to-r from-navy-dark via-navy-dark/80 to-transparent" />
     </div>
     <Globe className="pointer-events-none absolute -right-40 top-20 w-[30rem] opacity-40 lg:-right-24 lg:top-1/2 lg:w-[46rem] lg:-translate-y-1/2 lg:opacity-100" />

@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
-import logo from "@/assets/glc-logo.png";
+import { useEffect } from "react";
+import { I, Icon } from "@/components/icons";
+import logo from "@/assets/glc-logo.webp";
 
 const navLinks = [
   { label: "Home", path: "/" },
@@ -16,13 +16,21 @@ const navLinks = [
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
+  const isActive = (path: string) => path === "/" ? location.pathname === "/" : location.pathname.startsWith(path);
+
+  useEffect(() => { setIsOpen(false); }, [location.pathname]);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setIsOpen(false); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-navy-dark/95 backdrop-blur-md border-b border-gold/10">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         <div className="flex items-center justify-between h-20">
           <Link to="/" className="flex items-center">
-            <img src={logo} alt="GLC Consulting" className="logo-live h-20 object-contain rounded" />
+            <img src={logo} alt="GLC Consulting" className="logo-live h-20 object-contain rounded" width={160} height={160} />
           </Link>
 
           {/* Desktop Nav */}
@@ -32,7 +40,7 @@ const Navbar = () => {
                 key={link.path}
                 to={link.path}
                 className={`font-body text-sm tracking-wide uppercase transition-colors duration-200 ${
-                  location.pathname === link.path
+                  isActive(link.path)
                     ? "text-gold"
                     : "text-primary-foreground/70 hover:text-gold"
                 }`}
@@ -41,7 +49,7 @@ const Navbar = () => {
               </Link>
             ))}
             <Link
-              to="/contact"
+              to="/booking"
               className="ml-2 px-5 py-2.5 gold-gradient text-navy-dark font-body text-sm font-semibold tracking-wide uppercase rounded-full transition-all duration-200 hover:opacity-90"
             >
               Book Consultation
@@ -52,21 +60,15 @@ const Navbar = () => {
           <div className="lg:hidden flex items-center gap-2">
 
             <button onClick={() => setIsOpen(!isOpen)} aria-label="Menu" aria-expanded={isOpen} className="text-primary-foreground">
-              {isOpen ? <X size={24} /> : <Menu size={24} />}
+              <Icon icon={isOpen ? I.cancel : I.menu} size={24} />
             </button>
           </div>
         </div>
       </div>
 
       {/* Mobile Menu */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden bg-navy border-t border-gold/10"
-          >
+      {isOpen && (
+          <div className="lg:hidden bg-navy border-t border-gold/10">
             <div className="px-6 py-6 space-y-4">
               {navLinks.map((link) => (
                 <Link
@@ -74,7 +76,7 @@ const Navbar = () => {
                   to={link.path}
                   onClick={() => setIsOpen(false)}
                   className={`block font-body text-sm tracking-wide uppercase ${
-                    location.pathname === link.path
+                    isActive(link.path)
                       ? "text-gold"
                       : "text-primary-foreground/70"
                   }`}
@@ -83,16 +85,15 @@ const Navbar = () => {
                 </Link>
               ))}
               <Link
-                to="/contact"
+                to="/booking"
                 onClick={() => setIsOpen(false)}
                 className="block text-center mt-4 px-5 py-2.5 gold-gradient text-navy-dark font-body text-sm font-semibold tracking-wide uppercase rounded"
               >
                 Book Consultation
               </Link>
             </div>
-          </motion.div>
+          </div>
         )}
-      </AnimatePresence>
     </nav>
   );
 };

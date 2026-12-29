@@ -1,4 +1,4 @@
-// 💳 Update these with your real M-Pesa details
+// Update these with your real M-Pesa details
 export const payment = {
   mpesa: {
     type: "Paybill" as "Paybill" | "Till",

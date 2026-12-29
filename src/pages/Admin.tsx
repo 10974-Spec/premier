@@ -1,13 +1,14 @@
 import { useEffect, useState, type FormEvent } from "react";
-import type { User } from "@supabase/supabase-js";
-import { BookOpen, CalendarDays, FileText, LogOut, Plus, Save, Trash2, Upload, X } from "lucide-react";
+import type { SupabaseClient, User } from "@supabase/supabase-js";
+import { I, Icon } from "@/components/icons";
+import { usePageTitle } from "@/lib/usePageTitle";
 import { toast } from "sonner";
 import type { BlogPost } from "@/data/blog";
 import type { Book } from "@/data/books";
 import { uploadPublicImage } from "@/lib/siteContent";
-import { supabase } from "@/lib/supabase";
+import { loadSupabase, supabaseConfigured } from "@/lib/supabase";
 
-type AdminTab = "bookings" | "blogs" | "books";
+type AdminTab = "overview" | "bookings" | "blogs" | "books";
 type BookingStatus = "new" | "confirmed" | "completed" | "cancelled";
 
 type Booking = {
@@ -83,11 +84,15 @@ const slugify = (value: string) =>
     .replace(/^-|-$/g, "");
 
 const Admin = () => {
+  usePageTitle("Admin");
+  const [supabase, setSupabase] = useState<SupabaseClient | null>(null);
   const [user, setUser] = useState<User | null>(null);
   const [authLoading, setAuthLoading] = useState(true);
   const [checkingAdmin, setCheckingAdmin] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
-  const [activeTab, setActiveTab] = useState<AdminTab>("bookings");
+  const [activeTab, setActiveTab] = useState<AdminTab>("overview");
+  const [bookingQuery, setBookingQuery] = useState("");
+  const [bookingStatus, setBookingStatus] = useState<"all" | BookingStatus>("all");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [authError, setAuthError] = useState("");
@@ -102,19 +107,27 @@ const Admin = () => {
   const [bookFile, setBookFile] = useState<File | null>(null);
 
   useEffect(() => {
-    if (!supabase) {
+    if (!supabaseConfigured) {
       setAuthLoading(false);
       return;
     }
-
-    void supabase.auth.getSession().then(({ data }) => {
-      setUser(data.session?.user ?? null);
-      setAuthLoading(false);
-    });
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
-      setUser(session?.user ?? null);
-    });
-    return () => subscription.unsubscribe();
+    let unsubscribe: (() => void) | undefined;
+    void loadSupabase()
+      .then(async (client) => {
+        setSupabase(client);
+        const { data } = await client.auth.getSession();
+        setUser(data.session?.user ?? null);
+        setAuthLoading(false);
+        const { data: { subscription } } = client.auth.onAuthStateChange((_event, session) => {
+          setUser(session?.user ?? null);
+        });
+        unsubscribe = () => subscription.unsubscribe();
+      })
+      .catch((error: unknown) => {
+        setAuthLoading(false);
+        toast.error(error instanceof Error ? error.message : "Unable to load admin.");
+      });
+    return () => unsubscribe?.();
   }, []);
 
   useEffect(() => {
@@ -141,7 +154,7 @@ const Admin = () => {
     return () => {
       active = false;
     };
-  }, [user]);
+  }, [supabase, user]);
 
   useEffect(() => {
     if (!supabase || !isAdmin) return;
@@ -166,7 +179,7 @@ const Admin = () => {
     return () => {
       active = false;
     };
-  }, [isAdmin]);
+  }, [supabase, isAdmin]);
 
   const handleSignIn = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -342,7 +355,7 @@ const Admin = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  if (!supabase) {
+  if (!supabaseConfigured) {
     return (
       <main className="min-h-[70vh] px-6 py-24">
         <section className="mx-auto max-w-2xl border border-border bg-background p-8">
@@ -385,17 +398,22 @@ const Admin = () => {
         <section className="mx-auto max-w-xl border border-border bg-background p-8">
           <h1 className="font-heading text-3xl font-bold">Admin access not enabled</h1>
           <p className="mt-3 text-muted-foreground">This account is signed in, but it has not been added to the site administrator list.</p>
-          <button onClick={handleSignOut} className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-gold"><LogOut size={16} /> Sign out</button>
+          <button onClick={handleSignOut} className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-gold"><Icon icon={I.logout} size={16} /> Sign out</button>
         </section>
       </main>
     );
   }
 
-  const tabs: { id: AdminTab; label: string; icon: typeof CalendarDays; count?: number }[] = [
-    { id: "bookings", label: "Consultations", icon: CalendarDays, count: bookings.filter((booking) => booking.status === "new").length },
-    { id: "blogs", label: "Blog posts", icon: FileText, count: posts.length },
-    { id: "books", label: "Books", icon: BookOpen, count: books.length },
+  const tabs = [
+    { id: "overview" as AdminTab, label: "Overview", icon: I.dashboard, count: undefined as number | undefined },
+    { id: "bookings" as AdminTab, label: "Consultations", icon: I.calendar, count: bookings.filter((booking) => booking.status === "new").length },
+    { id: "blogs" as AdminTab, label: "Blog posts", icon: I.file, count: posts.length },
+    { id: "books" as AdminTab, label: "Books", icon: I.bookOpen, count: books.length },
   ];
+  const shownBookings = bookings.filter((booking) =>
+    (bookingStatus === "all" || booking.status === bookingStatus) &&
+    (!bookingQuery.trim() || [booking.name, booking.email, booking.organization, booking.service, booking.message]
+      .join(" ").toLowerCase().includes(bookingQuery.trim().toLowerCase())));
 
   return (
     <main className="min-h-[75vh] bg-cream px-4 py-12 sm:px-6 lg:px-10">
@@ -406,16 +424,50 @@ const Admin = () => {
             <h1 className="mt-2 font-heading text-3xl font-bold">Admin dashboard</h1>
             <p className="mt-1 text-sm text-muted-foreground">Signed in as {user.email}</p>
           </div>
-          <button onClick={handleSignOut} className="inline-flex items-center gap-2 border border-border bg-background px-4 py-2 text-sm font-medium hover:border-gold"><LogOut size={16} /> Sign out</button>
+          <button onClick={handleSignOut} className="inline-flex items-center gap-2 border border-border bg-background px-4 py-2 text-sm font-medium hover:border-gold"><Icon icon={I.logout} size={16} /> Sign out</button>
         </header>
 
         <div className="mb-8 flex flex-wrap gap-2 border-b border-border" role="tablist" aria-label="Admin sections">
-          {tabs.map(({ id, label, icon: Icon, count }) => (
+          {tabs.map(({ id, label, icon, count }) => (
             <button key={id} role="tab" aria-selected={activeTab === id} onClick={() => setActiveTab(id)} className={`inline-flex items-center gap-2 border-b-2 px-4 py-3 text-sm font-semibold ${activeTab === id ? "border-gold text-navy" : "border-transparent text-muted-foreground hover:text-foreground"}`}>
-              <Icon size={16} /> {label}<span className="text-xs text-muted-foreground">{count}</span>
+              <Icon icon={icon} size={16} /> {label}{count !== undefined && <span className="text-xs text-muted-foreground">{count}</span>}
             </button>
           ))}
         </div>
+
+        {activeTab === "overview" && (
+          <section aria-label="Overview">
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                { icon: I.calendarCheck, label: "New consultation requests", value: bookings.filter((b) => b.status === "new").length, tab: "bookings" as AdminTab },
+                { icon: I.calendar, label: "Total consultation requests", value: bookings.length, tab: "bookings" as AdminTab },
+                { icon: I.file, label: "Blog posts", value: posts.length, tab: "blogs" as AdminTab },
+                { icon: I.bookOpen, label: "Books", value: books.length, tab: "books" as AdminTab },
+              ].map((stat) => (
+                <button key={stat.label} onClick={() => setActiveTab(stat.tab)} className="border border-border bg-background p-6 text-left transition-colors hover:border-gold">
+                  <Icon icon={stat.icon} size={28} className="text-gold-dark" />
+                  <p className="mt-4 font-heading text-4xl font-bold">{stat.value}</p>
+                  <p className="mt-1 text-sm text-muted-foreground">{stat.label}</p>
+                </button>
+              ))}
+            </div>
+            <div className="mt-8 border border-border bg-background p-6">
+              <h2 className="font-heading text-xl font-bold">Latest consultation requests</h2>
+              {bookings.length === 0 ? (
+                <p className="mt-3 text-sm text-muted-foreground">No consultation requests yet.</p>
+              ) : (
+                <ul className="mt-4 space-y-3">
+                  {bookings.slice(0, 5).map((booking) => (
+                    <li key={booking.id} className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-3 text-sm">
+                      <span><strong>{booking.name}</strong> · {booking.service || "General Consultation"}</span>
+                      <span className="text-muted-foreground">{booking.preferred_date} at {booking.preferred_time} EAT · {booking.status}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </section>
+        )}
 
         {activeTab === "bookings" && (
           <section aria-label="Consultation requests">
@@ -423,9 +475,25 @@ const Admin = () => {
               <div><h2 className="font-heading text-2xl font-bold">Consultation requests</h2><p className="mt-1 text-sm text-muted-foreground">Preferred times are submitted in East Africa Time. Confirm details directly with each client.</p></div>
               <button onClick={() => window.location.reload()} className="border border-border bg-background px-3 py-2 text-sm hover:border-gold">Refresh</button>
             </div>
-            {bookings.length === 0 ? <p className="border border-dashed border-border bg-background p-8 text-center text-muted-foreground">No consultation requests yet.</p> : (
+            <div className="mb-5 grid gap-4 sm:grid-cols-[1fr_auto]">
+              <div className="relative">
+                <Icon icon={I.search} size={18} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
+                <input type="search" value={bookingQuery} onChange={(event) => setBookingQuery(event.target.value)}
+                  placeholder="Search name, email, organization or service" aria-label="Search consultation requests"
+                  className="w-full rounded border border-border bg-background py-3 pl-11 pr-4 text-sm" />
+              </div>
+              <select value={bookingStatus} onChange={(event) => setBookingStatus(event.target.value as "all" | BookingStatus)}
+                aria-label="Filter by status" className="rounded border border-border bg-background px-3 py-3 text-sm">
+                <option value="all">All statuses</option>
+                <option value="new">New</option>
+                <option value="confirmed">Confirmed</option>
+                <option value="completed">Completed</option>
+                <option value="cancelled">Cancelled</option>
+              </select>
+            </div>
+            {shownBookings.length === 0 ? <p className="border border-dashed border-border bg-background p-8 text-center text-muted-foreground">{bookings.length === 0 ? "No consultation requests yet." : "No requests match that search or filter."}</p> : (
               <div className="space-y-4">
-                {bookings.map((booking) => (
+                {shownBookings.map((booking) => (
                   <article key={booking.id} className="border border-border bg-background p-5 sm:p-6">
                     <div className="flex flex-wrap items-start justify-between gap-4">
                       <div><h3 className="font-heading text-lg font-bold">{booking.name}</h3><p className="mt-1 text-sm text-muted-foreground">{booking.organization || "Independent"} · <a className="text-gold hover:underline" href={`mailto:${booking.email}`}>{booking.email}</a>{booking.phone && <> · <a className="text-gold hover:underline" href={`tel:${booking.phone}`}>{booking.phone}</a></>}</p></div>
@@ -433,7 +501,7 @@ const Admin = () => {
                         <select aria-label={`Status for ${booking.name}`} value={booking.status} onChange={(event) => void updateBooking(booking.id, event.target.value as BookingStatus)} className="rounded border border-border bg-background px-3 py-2 text-sm">
                           <option value="new">New</option><option value="confirmed">Confirmed</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option>
                         </select>
-                        <button aria-label={`Delete request from ${booking.name}`} onClick={() => void deleteBooking(booking.id)} className="p-2 text-muted-foreground hover:text-destructive"><Trash2 size={16} /></button>
+                        <button aria-label={`Delete request from ${booking.name}`} onClick={() => void deleteBooking(booking.id)} className="p-2 text-muted-foreground hover:text-destructive"><Icon icon={I.trash} size={16} /></button>
                       </div>
                     </div>
                     <p className="mt-4 text-sm font-semibold">Preferred: {new Date(`${booking.preferred_date}T00:00:00Z`).toLocaleDateString("en-KE", { dateStyle: "medium", timeZone: "UTC" })} at {booking.preferred_time} EAT</p>
@@ -450,19 +518,19 @@ const Admin = () => {
         {activeTab === "blogs" && (
           <section className="grid items-start gap-8 xl:grid-cols-[minmax(0,1.1fr)_minmax(380px,0.9fr)]">
             <div>
-              <div className="mb-5 flex items-center justify-between gap-3"><div><h2 className="font-heading text-2xl font-bold">Blog posts</h2><p className="mt-1 text-sm text-muted-foreground">Edit articles, save drafts, or publish them to the website.</p></div><button onClick={() => { setBlogDraft(emptyBlog()); setBlogImage(null); }} className="inline-flex items-center gap-2 gold-gradient px-4 py-2 text-sm font-semibold text-navy-dark"><Plus size={16} /> New post</button></div>
+              <div className="mb-5 flex items-center justify-between gap-3"><div><h2 className="font-heading text-2xl font-bold">Blog posts</h2><p className="mt-1 text-sm text-muted-foreground">Edit articles, save drafts, or publish them to the website.</p></div><button onClick={() => { setBlogDraft(emptyBlog()); setBlogImage(null); }} className="inline-flex items-center gap-2 gold-gradient px-4 py-2 text-sm font-semibold text-navy-dark"><Icon icon={I.plus} size={16} /> New post</button></div>
               <div className="space-y-3">
                 {posts.map((post) => (
                   <article key={post.id} className="flex flex-wrap items-center justify-between gap-4 border border-border bg-background p-4">
                     <div className="min-w-0"><h3 className="truncate font-semibold">{post.title}</h3><p className="mt-1 text-xs text-muted-foreground">{post.category} · {post.published ? "Published" : "Draft"}</p></div>
-                    <div className="flex items-center gap-2"><button onClick={() => startEditBlog(post)} className="border border-border px-3 py-2 text-sm hover:border-gold">Edit</button><button aria-label={`Delete ${post.title}`} onClick={() => void deletePost(post)} className="p-2 text-muted-foreground hover:text-destructive"><Trash2 size={16} /></button></div>
+                    <div className="flex items-center gap-2"><button onClick={() => startEditBlog(post)} className="border border-border px-3 py-2 text-sm hover:border-gold">Edit</button><button aria-label={`Delete ${post.title}`} onClick={() => void deletePost(post)} className="p-2 text-muted-foreground hover:text-destructive"><Icon icon={I.trash} size={16} /></button></div>
                   </article>
                 ))}
                 {posts.length === 0 && <p className="border border-dashed border-border bg-background p-6 text-center text-muted-foreground">No posts in the database yet.</p>}
               </div>
             </div>
             <form onSubmit={saveBlog} className="space-y-4 border border-border bg-background p-5 sm:p-6">
-              <div className="flex items-center justify-between"><h2 className="font-heading text-xl font-bold">{blogDraft.id ? "Edit post" : "Create post"}</h2>{blogDraft.id && <button type="button" aria-label="Cancel editing post" onClick={() => { setBlogDraft(emptyBlog()); setBlogImage(null); }} className="p-2 text-muted-foreground hover:text-foreground"><X size={18} /></button>}</div>
+              <div className="flex items-center justify-between"><h2 className="font-heading text-xl font-bold">{blogDraft.id ? "Edit post" : "Create post"}</h2>{blogDraft.id && <button type="button" aria-label="Cancel editing post" onClick={() => { setBlogDraft(emptyBlog()); setBlogImage(null); }} className="p-2 text-muted-foreground hover:text-foreground"><Icon icon={I.cancel} size={18} /></button>}</div>
               <label className="block text-sm font-medium">Title<input required maxLength={180} value={blogDraft.title} onChange={(event) => setBlogDraft({ ...blogDraft, title: event.target.value })} className="mt-1.5 w-full rounded border border-border px-3 py-2.5" /></label>
               <div className="grid gap-4 sm:grid-cols-2"><label className="block text-sm font-medium">Category<input required maxLength={80} value={blogDraft.category} onChange={(event) => setBlogDraft({ ...blogDraft, category: event.target.value })} className="mt-1.5 w-full rounded border border-border px-3 py-2.5" /></label><label className="block text-sm font-medium">Author<input required maxLength={100} value={blogDraft.author} onChange={(event) => setBlogDraft({ ...blogDraft, author: event.target.value })} className="mt-1.5 w-full rounded border border-border px-3 py-2.5" /></label></div>
               <label className="block text-sm font-medium">Short summary<textarea required maxLength={400} rows={3} value={blogDraft.excerpt} onChange={(event) => setBlogDraft({ ...blogDraft, excerpt: event.target.value })} className="mt-1.5 w-full rounded border border-border px-3 py-2.5" /></label>
@@ -470,7 +538,7 @@ const Admin = () => {
               <label className="block text-sm font-medium">Cover image<input type="file" accept="image/jpeg,image/png,image/webp" onChange={(event) => setBlogImage(event.target.files?.[0] ?? null)} className="mt-1.5 block w-full text-sm file:mr-3 file:border-0 file:bg-cream file:px-3 file:py-2" /></label>
               {blogDraft.cover_url && <img src={blogDraft.cover_url} alt="Current post cover" className="h-28 w-full object-cover" />}
               <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={blogDraft.published} onChange={(event) => setBlogDraft({ ...blogDraft, published: event.target.checked })} /> Publish this post</label>
-              <button disabled={busy} className="inline-flex w-full items-center justify-center gap-2 gold-gradient px-5 py-3 font-semibold text-navy-dark disabled:opacity-60"><Save size={16} />{busy ? "Saving…" : blogDraft.published ? "Save and publish" : "Save draft"}</button>
+              <button disabled={busy} className="inline-flex w-full items-center justify-center gap-2 gold-gradient px-5 py-3 font-semibold text-navy-dark disabled:opacity-60"><Icon icon={I.save} size={16} />{busy ? "Saving…" : blogDraft.published ? "Save and publish" : "Save draft"}</button>
             </form>
           </section>
         )}
@@ -478,19 +546,19 @@ const Admin = () => {
         {activeTab === "books" && (
           <section className="grid items-start gap-8 xl:grid-cols-[minmax(0,1.1fr)_minmax(380px,0.9fr)]">
             <div>
-              <div className="mb-5 flex items-center justify-between gap-3"><div><h2 className="font-heading text-2xl font-bold">Books</h2><p className="mt-1 text-sm text-muted-foreground">Manage store listings, cover art, and private PDF files.</p></div><button onClick={() => { setBookDraft(emptyBook()); setBookCover(null); setBookFile(null); }} className="inline-flex items-center gap-2 gold-gradient px-4 py-2 text-sm font-semibold text-navy-dark"><Plus size={16} /> New book</button></div>
+              <div className="mb-5 flex items-center justify-between gap-3"><div><h2 className="font-heading text-2xl font-bold">Books</h2><p className="mt-1 text-sm text-muted-foreground">Manage store listings, cover art, and private PDF files.</p></div><button onClick={() => { setBookDraft(emptyBook()); setBookCover(null); setBookFile(null); }} className="inline-flex items-center gap-2 gold-gradient px-4 py-2 text-sm font-semibold text-navy-dark"><Icon icon={I.plus} size={16} /> New book</button></div>
               <div className="space-y-3">
                 {books.map((book) => (
                   <article key={book.id} className="flex flex-wrap items-center justify-between gap-4 border border-border bg-background p-4">
                     <div className="flex min-w-0 items-center gap-3">{(book.cover_url || book.cover) && <img src={book.cover_url || book.cover} alt="" className="h-14 w-11 object-cover" />}<div className="min-w-0"><h3 className="truncate font-semibold">{book.title}</h3><p className="mt-1 text-xs text-muted-foreground">KES {Number(book.price).toLocaleString()} · {book.published ? "Published" : "Draft"}</p></div></div>
-                    <div className="flex items-center gap-2">{book.file_path && <button onClick={() => void openBookFile(book.file_path!)} className="inline-flex items-center gap-1 border border-border px-3 py-2 text-sm hover:border-gold">PDF</button>}<button onClick={() => startEditBook(book)} className="border border-border px-3 py-2 text-sm hover:border-gold">Edit</button><button aria-label={`Delete ${book.title}`} onClick={() => void deleteBook(book)} className="p-2 text-muted-foreground hover:text-destructive"><Trash2 size={16} /></button></div>
+                    <div className="flex items-center gap-2">{book.file_path && <button onClick={() => void openBookFile(book.file_path!)} className="inline-flex items-center gap-1 border border-border px-3 py-2 text-sm hover:border-gold">PDF</button>}<button onClick={() => startEditBook(book)} className="border border-border px-3 py-2 text-sm hover:border-gold">Edit</button><button aria-label={`Delete ${book.title}`} onClick={() => void deleteBook(book)} className="p-2 text-muted-foreground hover:text-destructive"><Icon icon={I.trash} size={16} /></button></div>
                   </article>
                 ))}
                 {books.length === 0 && <p className="border border-dashed border-border bg-background p-6 text-center text-muted-foreground">No books in the database yet.</p>}
               </div>
             </div>
             <form onSubmit={saveBook} className="space-y-4 border border-border bg-background p-5 sm:p-6">
-              <div className="flex items-center justify-between"><h2 className="font-heading text-xl font-bold">{bookDraft.id ? "Edit book" : "Add book"}</h2>{bookDraft.id && <button type="button" aria-label="Cancel editing book" onClick={() => { setBookDraft(emptyBook()); setBookCover(null); setBookFile(null); }} className="p-2 text-muted-foreground hover:text-foreground"><X size={18} /></button>}</div>
+              <div className="flex items-center justify-between"><h2 className="font-heading text-xl font-bold">{bookDraft.id ? "Edit book" : "Add book"}</h2>{bookDraft.id && <button type="button" aria-label="Cancel editing book" onClick={() => { setBookDraft(emptyBook()); setBookCover(null); setBookFile(null); }} className="p-2 text-muted-foreground hover:text-foreground"><Icon icon={I.cancel} size={18} /></button>}</div>
               <label className="block text-sm font-medium">Book title<input required maxLength={180} value={bookDraft.title} onChange={(event) => setBookDraft({ ...bookDraft, title: event.target.value })} className="mt-1.5 w-full rounded border border-border px-3 py-2.5" /></label>
               <div className="grid gap-4 sm:grid-cols-2"><label className="block text-sm font-medium">Author<input required maxLength={100} value={bookDraft.author} onChange={(event) => setBookDraft({ ...bookDraft, author: event.target.value })} className="mt-1.5 w-full rounded border border-border px-3 py-2.5" /></label><label className="block text-sm font-medium">Price (KES)<input required type="number" min="0" step="1" value={bookDraft.price} onChange={(event) => setBookDraft({ ...bookDraft, price: event.target.value })} className="mt-1.5 w-full rounded border border-border px-3 py-2.5" /></label></div>
               <label className="block text-sm font-medium">Description<textarea required maxLength={3000} rows={4} value={bookDraft.description} onChange={(event) => setBookDraft({ ...bookDraft, description: event.target.value })} className="mt-1.5 w-full rounded border border-border px-3 py-2.5" /></label>
@@ -500,7 +568,7 @@ const Admin = () => {
               <label className="block text-sm font-medium">Optional PDF file<input type="file" accept="application/pdf,.pdf" onChange={(event) => setBookFile(event.target.files?.[0] ?? null)} className="mt-1.5 block w-full text-sm file:mr-3 file:border-0 file:bg-cream file:px-3 file:py-2" /></label>
               {bookDraft.file_path && <p className="text-xs text-muted-foreground">A private PDF is attached. Leave this blank to keep it.</p>}
               <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={bookDraft.published} onChange={(event) => setBookDraft({ ...bookDraft, published: event.target.checked })} /> Publish this book</label>
-              <button disabled={busy} className="inline-flex w-full items-center justify-center gap-2 gold-gradient px-5 py-3 font-semibold text-navy-dark disabled:opacity-60"><Upload size={16} />{busy ? "Saving…" : bookDraft.published ? "Save and publish" : "Save draft"}</button>
+              <button disabled={busy} className="inline-flex w-full items-center justify-center gap-2 gold-gradient px-5 py-3 font-semibold text-navy-dark disabled:opacity-60"><Icon icon={I.upload} size={16} />{busy ? "Saving…" : bookDraft.published ? "Save and publish" : "Save draft"}</button>
             </form>
           </section>
         )}

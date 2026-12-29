@@ -8,7 +8,7 @@ export interface Book {
   formats?: string[]; // e.g. ["Paperback", "eBook"]
 }
 
-// 📚 Add / edit your books here. Just tell me the title, author, and price.
+// Add / edit your books here. Just tell me the title, author, and price.
 export const books: Book[] = [
   {
     id: "leadership-edge",

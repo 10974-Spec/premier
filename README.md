@@ -8,4 +8,4 @@ Run `npm install` and `npm run dev` to start the local website. Run `npm run bui
 
 ## Admin and bookings
 
-The `/admin` route provides protected consultation, blog, and book management. Supabase setup, database migration, storage policies, and hosting environment variables are documented in [SUPABASE_SETUP.md](SUPABASE_SETUP.md).
+Routes include `/booking`, `/faq`, `/privacy`, `/terms` and detail pages for services, books and blog posts. Without Supabase configured, booking and book orders fall back to pre-filled email and say so plainly. The `/admin` route provides protected consultation, blog, and book management. Supabase setup, database migration, storage policies, and hosting environment variables are documented in [SUPABASE_SETUP.md](SUPABASE_SETUP.md).

@@ -1,6 +1,6 @@
 import { blogPosts as fallbackPosts, type BlogPost } from "@/data/blog";
 import { books as fallbackBooks, type Book } from "@/data/books";
-import { supabase } from "@/lib/supabase";
+import { loadSupabase, supabaseConfigured } from "@/lib/supabase";
 
 export interface ConsultationBooking {
   name: string;
@@ -14,11 +14,12 @@ export interface ConsultationBooking {
 }
 
 export const loadPublishedPosts = async (): Promise<BlogPost[]> => {
-  if (!supabase) return fallbackPosts;
+  if (!supabaseConfigured) return fallbackPosts;
+  const supabase = await loadSupabase();
 
   const { data, error } = await supabase
     .from("blog_posts")
-    .select("id, title, excerpt, body, category, author, cover_url, published, published_at")
+    .select("id, slug, title, excerpt, body, category, author, cover_url, published, published_at")
     .eq("published", true)
     .order("published_at", { ascending: false });
 
@@ -26,6 +27,7 @@ export const loadPublishedPosts = async (): Promise<BlogPost[]> => {
 
   return (data ?? []).map((post) => ({
     id: post.id,
+    slug: post.slug,
     title: post.title,
     excerpt: post.excerpt,
     body: post.body,
@@ -38,7 +40,8 @@ export const loadPublishedPosts = async (): Promise<BlogPost[]> => {
 };
 
 export const loadPublishedBooks = async (): Promise<Book[]> => {
-  if (!supabase) return fallbackBooks;
+  if (!supabaseConfigured) return fallbackBooks;
+  const supabase = await loadSupabase();
 
   const { data, error } = await supabase
     .from("books")
@@ -60,19 +63,21 @@ export const loadPublishedBooks = async (): Promise<Book[]> => {
 };
 
 export const submitConsultationBooking = async (booking: ConsultationBooking) => {
-  if (!supabase) {
+  if (!supabaseConfigured) {
     throw new Error("Online booking is not connected. Configure VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY, then apply the Supabase migrations.");
   }
 
+  const supabase = await loadSupabase();
   const { error } = await supabase.from("consultation_bookings").insert(booking);
   if (error) throw error;
 };
 
 export const uploadPublicImage = async (file: File, folder: "blogs" | "books") => {
-  if (!supabase) throw new Error("File uploads are not configured yet.");
+  if (!supabaseConfigured) throw new Error("File uploads are not configured yet.");
   if (!file.type.startsWith("image/")) throw new Error("Choose a JPG, PNG, or WebP image.");
   if (file.size > 10 * 1024 * 1024) throw new Error("Images must be 10 MB or smaller.");
 
+  const supabase = await loadSupabase();
   const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "-");
   const path = `${folder}/${crypto.randomUUID()}-${safeName}`;
   const { error } = await supabase.storage.from("site-media").upload(path, file, {
