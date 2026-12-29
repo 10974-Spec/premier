@@ -1,6 +1,5 @@
 export interface BlogPost {
   id: string;
-  slug: string;
   title: string;
   excerpt: string;
   body: string;
@@ -14,7 +13,6 @@ export interface BlogPost {
 export const blogPosts: BlogPost[] = [
   {
     id: "leadership-in-africa",
-    slug: "leadership-in-africa",
     title: "The Future of Leadership in Africa's Growing Economies",
     excerpt: "Exploring how emerging markets demand a new breed of adaptive, culturally intelligent leaders who can navigate complexity.",
     body: "Exploring how emerging markets demand a new breed of adaptive, culturally intelligent leaders who can navigate complexity.",
@@ -25,7 +23,6 @@ export const blogPosts: BlogPost[] = [
   },
   {
     id: "organizational-transformation",
-    slug: "organizational-transformation",
     title: "5 Strategies for Successful Organizational Transformation",
     excerpt: "Key frameworks and actionable steps to guide your organization through meaningful, lasting change.",
     body: "Key frameworks and actionable steps to guide your organization through meaningful, lasting change.",
@@ -36,7 +33,6 @@ export const blogPosts: BlogPost[] = [
   },
   {
     id: "resilient-teams",
-    slug: "resilient-teams",
     title: "Building Resilient Teams in Times of Uncertainty",
     excerpt: "How to foster psychological safety, adaptability, and high performance when the external environment is unpredictable.",
     body: "How to foster psychological safety, adaptability, and high performance when the external environment is unpredictable.",
@@ -47,7 +43,6 @@ export const blogPosts: BlogPost[] = [
   },
   {
     id: "culture-performance",
-    slug: "culture-performance",
     title: "The Role of Culture in Driving Business Performance",
     excerpt: "Why corporate culture is not a soft metric — and how to measure and transform it for competitive advantage.",
     body: "Why corporate culture is not a soft metric — and how to measure and transform it for competitive advantage.",
@@ -58,7 +53,6 @@ export const blogPosts: BlogPost[] = [
   },
   {
     id: "executive-coaching-roi",
-    slug: "executive-coaching-roi",
     title: "Executive Coaching: ROI Beyond the Numbers",
     excerpt: "A deep dive into the tangible and intangible returns organizations experience through executive coaching programs.",
     body: "A deep dive into the tangible and intangible returns organizations experience through executive coaching programs.",
@@ -69,7 +63,6 @@ export const blogPosts: BlogPost[] = [
   },
   {
     id: "government-change-management",
-    slug: "government-change-management",
     title: "Navigating Change Management in Government Institutions",
     excerpt: "Unique challenges and proven approaches for driving transformation in the public sector.",
     body: "Unique challenges and proven approaches for driving transformation in the public sector.",

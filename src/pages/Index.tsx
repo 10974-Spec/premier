@@ -1,279 +1,200 @@
 import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
+import {
+  Compass, Building2, BarChart3, Users, Award, Lightbulb,
+  Shield, Handshake, TrendingUp, Landmark, GraduationCap,
+  Briefcase, Target, Heart, ArrowRight
+} from "lucide-react";
 import AnimatedSection from "@/components/AnimatedSection";
 import SectionHeading from "@/components/SectionHeading";
-import { CtaBand } from "@/components/shared";
-import { usePageTitle } from "@/lib/usePageTitle";
-import { I, Icon } from "@/components/icons";
-import { LeadershipArt, BooksArt, PartnershipArt } from "@/components/Illustrations";
-import WhoWeServe from "@/components/WhoWeServe";
-import { engagementSteps, services, values } from "@/data/services";
-import { blogPosts } from "@/data/blog";
-import { books } from "@/data/books";
-import { formatDate, paymentConfigured } from "@/lib/content";
-// Hero photo lives in public/ so index.html can preload it before JS runs (LCP).
-const hero1600 = "/images/hero-1600.webp";
-const hero960 = "/images/hero-960.webp";
+import Globe from "@/components/Globe";
+import heroBg from "@/assets/hero-bg.jpg";
+import aboutImg from "@/assets/about-preview.jpg";
 
-const Index = () => {
-  usePageTitle("Home");
-  const featuredBook = books[0];
-  const latest = [...blogPosts].sort((a, b) => +new Date(b.date) - +new Date(a.date)).slice(0, 3);
+const services = [
+  { icon: Compass, title: "Strategic Leadership Development", desc: "Cultivating visionary leaders who drive organizational success and sustainable growth." },
+  { icon: Building2, title: "Organizational Transformation", desc: "Redesigning structures, processes, and cultures to achieve peak performance." },
+  { icon: BarChart3, title: "Business Strategy & Execution", desc: "Translating strategic vision into actionable plans with measurable outcomes." },
+  { icon: Users, title: "Corporate Culture & Change Management", desc: "Building resilient cultures that embrace change and foster innovation." },
+  { icon: Award, title: "Executive Coaching & Mentorship", desc: "One-on-one coaching for C-suite executives to unlock their full potential." },
+];
 
-  return (
-    <div className="overflow-x-clip">
-      {/* Hero */}
-      <section className="relative bg-navy pt-20 text-cream">
-        <div className="absolute inset-0" aria-hidden="true">
-          <img
-            src={hero1600}
-            srcSet={`${hero960} 960w, ${hero1600} 1600w`}
-            sizes="100vw"
-            alt=""
-            width={1600}
-            height={900}
-            fetchPriority="high"
-            className="h-full w-full object-cover opacity-45"
-          />
-          <div className="absolute inset-0 bg-navy/55" />
-        </div>
-        <div className="wrap relative grid items-center gap-[52px] px-6 pb-14 pt-[72px] lg:grid-cols-[1.1fr_0.9fr]">
-          <div>
-            <p className="eyebrow-light hero-in">Churchill Okore Global Leadership Consulting</p>
-            <h1 className="hero-in-1 mt-5 font-heading text-[clamp(32px,4.4vw,50px)] font-semibold leading-[1.2] tracking-[-0.025em]">
-              Transforming businesses.
-              <span className="block text-gold">Empowering leaders.</span>
-            </h1>
-            <p className="hero-in-2 mt-6 max-w-[520px] font-body text-[17.5px] leading-relaxed text-cream/85">
-              Strategic leadership development, organizational transformation, business strategy,
-              culture and change, and executive coaching — for organizations across Africa and beyond.
-            </p>
-            <div className="hero-in-3 mt-9 flex flex-wrap gap-3">
-              <Link to="/booking" className="btn-gold">
-                <Icon icon={I.calendarCheck} size={18} /> Book a consultation
-              </Link>
-              <Link to="/services" className="btn-outline-light">
-                Explore services <Icon icon={I.arrowRight} size={18} />
-              </Link>
-            </div>
-            <ul className="hero-in-3 mt-10 flex flex-wrap gap-x-6 gap-y-2 font-body text-sm text-cream/75">
-              <li className="flex items-center gap-2"><Icon icon={I.location} size={18} className="text-gold" /> Nairobi, Kenya</li>
-              <li className="flex items-center gap-2"><Icon icon={I.globe} size={18} className="text-gold" /> Africa and beyond</li>
-              <li className="flex items-center gap-2"><Icon icon={I.users} size={18} className="text-gold" /> Executives to institutions</li>
-            </ul>
-          </div>
-          <div className="hero-in-2 mx-auto w-full max-w-[440px] lg:max-w-[520px]">
-            <LeadershipArt className="h-auto w-full" />
-          </div>
-        </div>
-      </section>
+const values = [
+  { icon: Lightbulb, title: "Innovation", desc: "Pioneering fresh approaches to complex challenges." },
+  { icon: Target, title: "Excellence", desc: "Delivering world-class results in every engagement." },
+  { icon: Shield, title: "Integrity", desc: "Operating with transparency, honesty, and ethical standards." },
+  { icon: Handshake, title: "Collaboration", desc: "Partnering with clients to co-create transformative solutions." },
+  { icon: TrendingUp, title: "Resilience", desc: "Building organizations that thrive through adversity." },
+];
 
-      {/* Who we serve — detailed illustrated cards (replaces the old slim strip) */}
-      <WhoWeServe className="bg-cream-dark" />
+const clients = [
+  { icon: Briefcase, label: "CEOs & Executives" },
+  { icon: Building2, label: "Enterprises" },
+  { icon: Landmark, label: "Government Institutions" },
+  { icon: TrendingUp, label: "Startups & SMEs" },
+  { icon: Heart, label: "NGOs" },
+  { icon: GraduationCap, label: "Educational Institutions" },
+];
 
-      {/* About preview */}
-      <section className="section-padding">
-        <div className="wrap grid items-center gap-12 lg:grid-cols-2 lg:gap-[52px]">
-          <AnimatedSection className="mx-auto w-full max-w-[440px] lg:max-w-[520px]">
-            <PartnershipArt className="h-auto w-full" />
-          </AnimatedSection>
-          <AnimatedSection delay={0.12}>
-            <p className="eyebrow">About GLC</p>
-            <h2 className="mt-3 font-heading text-3xl font-bold leading-tight md:text-4xl">
-              A strategic leadership firm built on partnership
-            </h2>
-            <div className="gold-rule mt-5" aria-hidden="true" />
-            <p className="mt-6 font-body leading-relaxed text-muted-foreground">
-              Churchill Okore GLC Consulting was founded to bridge the leadership gap in organizations
-              across Africa and the global stage. We believe great organizations are built by great
-              leaders — so our work starts with the people who carry the strategy.
-            </p>
-            <p className="mt-4 font-body leading-relaxed text-muted-foreground">
-              We don't just consult — we partner. Deep engagement with your team, an honest read of your
-              challenges, and solutions co-created with your leaders, tracked against measurable outcomes.
-            </p>
-            <div className="mt-8 grid gap-5 sm:grid-cols-2">
-              <div>
-                <Icon icon={I.target} size={20} className="text-gold-deep" />
-                <h3 className="mt-2 font-heading text-lg font-bold">Our mission</h3>
-                <p className="mt-1 font-body text-sm leading-relaxed text-muted-foreground">
-                  To empower leaders and transform organizations through strategic guidance and
-                  transformational coaching that drives sustainable growth.
-                </p>
-              </div>
-              <div>
-                <Icon icon={I.eye} size={20} className="text-gold-deep" />
-                <h3 className="mt-2 font-heading text-lg font-bold">Our vision</h3>
-                <p className="mt-1 font-body text-sm leading-relaxed text-muted-foreground">
-                  To be a leading consulting firm in Africa and beyond, recognized for excellence in
-                  leadership development, transformation and business strategy.
-                </p>
-              </div>
-            </div>
-            <Link to="/about" className="text-link mt-8">
-              More about GLC <Icon icon={I.arrowRight} size={20} />
-            </Link>
-          </AnimatedSection>
-        </div>
-      </section>
+const Index = () => (
+  <div className="overflow-hidden">
+    {/* Hero */}
+    <section className="relative flex min-h-screen items-center overflow-hidden bg-navy-dark pb-12 pt-28">
+      <div className="absolute inset-0">
+        <img src={heroBg} alt="Corporate boardroom" className="kenburns h-full w-full object-cover opacity-25" width={1920} height={1080} />
+        <div className="absolute inset-0 bg-gradient-to-r from-navy-dark via-navy-dark/80 to-transparent" />
+      </div>
+      <Globe className="pointer-events-none absolute -right-40 top-20 w-[30rem] opacity-40 lg:-right-24 lg:top-1/2 lg:w-[46rem] lg:-translate-y-1/2 lg:opacity-100" />
+      <div className="wrap relative z-10 w-full px-6">
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2 }}
+          className="text-gold font-body text-sm tracking-[0.3em] uppercase mb-6"
+        >
+          Churchill Okore Global Leadership Consulting
+        </motion.p>
+        <motion.h1
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.4 }}
+          className="font-heading max-w-3xl text-5xl md:text-7xl lg:text-8xl font-normal tracking-tight text-primary-foreground leading-[0.98] mb-6"
+        >
+          Transforming Businesses,{" "}
+          <span className="gold-text">Empowering Leaders.</span>
+        </motion.h1>
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.6 }}
+          className="text-primary-foreground/60 font-body text-lg md:text-xl tracking-wide mb-10"
+        >
+          Driving Strategy • Leadership • Growth
+        </motion.p>
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.8 }}
+          className="flex flex-col sm:flex-row gap-4"
+        >
+          <Link to="/services" className="px-8 py-4 gold-gradient text-navy-dark font-body font-semibold text-sm uppercase tracking-wider rounded-full text-center hover:opacity-90 transition-opacity">
+            Get Started
+          </Link>
+          <Link to="/contact" className="px-8 py-4 border border-gold/40 text-gold font-body font-semibold text-sm uppercase tracking-wider rounded-full text-center hover:bg-gold/10 transition-colors">
+            Book Consultation
+          </Link>
+        </motion.div>
+      </div>
+    </section>
 
-      {/* Services */}
-      <section className="section-padding bg-cream-dark">
-        <div className="wrap">
-          <AnimatedSection>
-            <SectionHeading
-              label="What we do"
-              title="Five ways we work with you"
-              description="Each engagement is tailored, but the work falls into five disciplines. Open any service to see who it is for, what is included, and how it runs."
-            />
-          </AnimatedSection>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {services.map((s, i) => (
-              <AnimatedSection key={s.slug} delay={i * 0.06} className="h-full">
-                <article className="card p-7">
-                  <Icon icon={I[s.icon]} size={20} className="text-gold-deep" />
-                  <h3 className="mt-4 font-heading text-xl font-bold leading-snug">{s.title}</h3>
-                  <p className="mt-2 flex-1 font-body text-sm leading-relaxed text-muted-foreground">{s.short}</p>
-                  <ul className="mt-4 space-y-1.5">
-                    {s.benefits.slice(0, 3).map((b) => (
-                      <li key={b} className="flex items-start gap-2 font-body text-sm text-foreground/80">
-                        <Icon icon={I.tick} size={20} className="mt-0.5 shrink-0 text-gold-deep" /> {b}
-                      </li>
-                    ))}
-                  </ul>
-                  <Link to={`/services/${s.slug}`} className="text-link mt-6">
-                    See this service <Icon icon={I.arrowRight} size={20} />
-                  </Link>
-                </article>
-              </AnimatedSection>
-            ))}
-            <AnimatedSection delay={0.3} className="h-full">
-              <article className="flex h-full flex-col rounded-md bg-navy-light p-7 text-cream">
-                <Icon icon={I.message} size={20} className="text-gold" />
-                <h3 className="mt-4 font-heading text-xl font-bold leading-snug">Not sure which fits?</h3>
-                <p className="mt-2 flex-1 font-body text-sm leading-relaxed text-cream/80">
-                  Most organizations arrive with a symptom, not a diagnosis. Book a general consultation
-                  and we will work out together where the real leverage is.
-                </p>
-                <Link to="/booking?service=General%20Consultation" className="btn-gold mt-6 self-start px-5 py-2.5">
-                  General consultation
+    {/* About Preview */}
+    <section className="section-padding">
+      <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 lg:gap-20 items-center">
+        <AnimatedSection>
+          <div className="photo aspect-[4/5] w-full rounded-t-full  shadow-2xl"><img src={aboutImg} alt="GLC Team" className="kenburns h-full w-full object-cover" loading="lazy" width={1280} height={720} /></div>
+        </AnimatedSection>
+        <AnimatedSection delay={0.2}>
+          <p className="text-gold-dark font-body text-sm tracking-[0.2em] uppercase mb-3">About Us</p>
+          <h2 className="font-heading text-4xl md:text-6xl font-normal tracking-tight text-foreground mb-6">
+            A Premier Strategic Leadership Firm
+          </h2>
+          <p className="font-body text-muted-foreground leading-relaxed mb-4">
+            Churchill Okore GLC Consulting is a premier strategic leadership and organizational transformation firm dedicated to empowering leaders, transforming businesses, and driving sustainable growth across Africa and beyond.
+          </p>
+          <p className="font-body text-muted-foreground leading-relaxed mb-8">
+            With a deep understanding of corporate dynamics and a passion for excellence, we partner with organizations to navigate complexity and achieve extraordinary results.
+          </p>
+          <Link to="/about" className="inline-flex items-center gap-2 text-gold-dark font-body font-semibold text-sm uppercase tracking-wider hover:gap-3 transition-all">
+            Learn More <ArrowRight size={16} />
+          </Link>
+        </AnimatedSection>
+      </div>
+    </section>
+
+    {/* Services */}
+    <section className="section-padding bg-cream">
+      <div className="max-w-7xl mx-auto">
+        <AnimatedSection>
+          <SectionHeading label="What We Do" title="Our Core Services" description="Comprehensive consulting solutions tailored to drive your organization's success." />
+        </AnimatedSection>
+        <div className="grid gap-5 md:grid-cols-6">
+          {services.map((s, i) => (
+            <AnimatedSection key={s.title} className={i < 2 ? "md:col-span-3" : "md:col-span-2"}>
+              <div className="group flex h-full flex-col items-start rounded-3xl bg-background p-8 transition-colors duration-300 hover:bg-navy">
+                <div className="w-12 h-12 rounded-lg gold-gradient flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                  <s.icon className="h-7 w-7 text-navy-dark" aria-hidden="true" />
+                </div>
+                <h3 className="font-heading text-2xl text-foreground mb-3 group-hover:text-white">{s.title}</h3>
+                <p className="font-body flex-1 text-muted-foreground leading-relaxed mb-6 group-hover:text-white/75">{s.desc}</p>
+                <Link to="/services" className="inline-flex items-center gap-1 text-gold-dark font-body text-sm font-semibold group-hover:text-gold hover:gap-2 transition-all">
+                  Read More <ArrowRight size={14} />
                 </Link>
-              </article>
-            </AnimatedSection>
-          </div>
-        </div>
-      </section>
-
-      {/* How an engagement works */}
-      <section className="section-padding">
-        <div className="wrap">
-          <AnimatedSection>
-            <SectionHeading
-              label="How we work"
-              title="Partnership-driven, outcome-measured"
-              description="The same discipline runs through every engagement, whether it is a coaching relationship or an organization-wide transformation."
-            />
-          </AnimatedSection>
-          <ol className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {engagementSteps.map((step, i) => (
-              <AnimatedSection key={step.title} delay={i * 0.08}>
-                <li>
-                  <div className="flex items-center gap-3">
-                    <Icon icon={I[step.icon]} size={18} className="text-gold-deep" />
-                    <span className="font-heading text-4xl font-bold text-navy/15" aria-hidden="true">{i + 1}</span>
-                  </div>
-                  <h3 className="mt-3 font-heading text-lg font-bold">{step.title}</h3>
-                  <p className="mt-2 font-body text-sm leading-relaxed text-muted-foreground">{step.text}</p>
-                </li>
-              </AnimatedSection>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* Values */}
-      <section className="section-padding bg-navy-light">
-        <div className="wrap">
-          <AnimatedSection>
-            <SectionHeading light label="Our values" title="What guides every engagement" />
-          </AnimatedSection>
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
-            {values.map((v, i) => (
-              <AnimatedSection key={v.title} delay={i * 0.06}>
-                <div>
-                  <Icon icon={I[v.icon]} size={18} className="text-gold" />
-                  <h3 className="mt-3 font-heading text-lg font-bold text-cream">{v.title}</h3>
-                  <p className="mt-1.5 font-body text-sm leading-relaxed text-cream/75">{v.text}</p>
-                </div>
-              </AnimatedSection>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Featured book + insights */}
-      <section className="section-padding">
-        <div className="wrap grid items-start gap-14 lg:grid-cols-2">
-          {featuredBook && (
-            <AnimatedSection>
-              <p className="eyebrow">From the bookstore</p>
-              <h2 className="mt-3 font-heading text-3xl font-bold">{featuredBook.title}</h2>
-              <div className="gold-rule mt-5" aria-hidden="true" />
-              <div className="mt-7 grid gap-6 sm:grid-cols-[120px_1fr]">
-                <div>
-                  <BooksArt className="h-auto w-full" title={`Illustration for ${featuredBook.title}`} />
-                </div>
-                <div>
-                  <p className="font-body text-xs font-bold uppercase tracking-[0.18em] text-gold-deep">
-                    By {featuredBook.author}
-                  </p>
-                  <p className="mt-2 font-body text-sm leading-relaxed text-muted-foreground">{featuredBook.description}</p>
-                  <p className="mt-4 font-heading text-2xl font-bold text-navy">
-                    KES {featuredBook.price.toLocaleString()}
-                    <span className="ml-2 align-middle font-body text-sm font-medium text-muted-foreground">
-                      {(featuredBook.formats ?? []).join(" · ")}
-                    </span>
-                  </p>
-                  <p className="mt-1 font-body text-sm text-muted-foreground">
-                    {paymentConfigured() ? "Pay by M-Pesa and send your confirmation." : "Order by email — GLC confirms availability and payment."}
-                  </p>
-                  <div className="mt-5 flex flex-wrap gap-3">
-                    <Link to={`/books/${featuredBook.slug}`} className="btn-navy">View the book</Link>
-                    <Link to="/books" className="btn-outline">All books</Link>
-                  </div>
-                </div>
               </div>
             </AnimatedSection>
-          )}
-
-          <AnimatedSection delay={0.12}>
-            <p className="eyebrow">Insights</p>
-            <h2 className="mt-3 font-heading text-3xl font-bold">Latest thinking</h2>
-            <div className="gold-rule mt-5" aria-hidden="true" />
-            <div className="mt-7 divide-y divide-border">
-              {latest.map((post) => (
-                <article key={post.slug} className="py-5 first:pt-0">
-                  <p className="flex flex-wrap items-center gap-x-3 gap-y-1 font-body text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                    <span className="text-gold-deep">{post.category}</span>
-                    <span className="flex items-center gap-1"><Icon icon={I.calendar} size={16} /> {formatDate(post.date)}</span>
-                    <span className="flex items-center gap-1"><Icon icon={I.user} size={16} /> {post.author}</span>
-                  </p>
-                  <h3 className="mt-2 font-heading text-lg font-bold leading-snug">
-                    <Link to={`/blog/${post.slug}`} className="hover:text-gold-deep">{post.title}</Link>
-                  </h3>
-                  <p className="mt-1.5 font-body text-sm leading-relaxed text-muted-foreground">{post.excerpt}</p>
-                </article>
-              ))}
-            </div>
-            <Link to="/blog" className="text-link mt-2">
-              All insights <Icon icon={I.arrowRight} size={20} />
-            </Link>
-          </AnimatedSection>
+          ))}
         </div>
-      </section>
+      </div>
+    </section>
 
-      <CtaBand />
-    </div>
-  );
-};
+    {/* Why Choose Us */}
+    <section className="section-padding navy-gradient">
+      <div className="max-w-7xl mx-auto">
+        <AnimatedSection>
+          <SectionHeading light label="Our Values" title="Why Choose GLC Consulting" description="Guided by values that set us apart in the industry." />
+        </AnimatedSection>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-8">
+          {values.map((v, i) => (
+            <AnimatedSection key={v.title} delay={i * 0.1}>
+              <div className="group h-full border-t border-gold/40 pt-6">
+                <div className="w-16 h-16 rounded-full border border-gold/30 flex items-center justify-center mb-5 group-hover:border-gold transition-colors">
+                  <v.icon className="h-7 w-7 text-gold" aria-hidden="true" />
+                </div>
+                <h3 className="font-heading text-2xl text-primary-foreground mb-2">{v.title}</h3>
+                <p className="font-body text-primary-foreground/60 text-sm">{v.desc}</p>
+              </div>
+            </AnimatedSection>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    {/* Target Clients */}
+    <section className="section-padding">
+      <div className="max-w-7xl mx-auto">
+        <AnimatedSection>
+          <SectionHeading label="Who We Serve" title="Our Target Clients" description="We partner with diverse organizations committed to leadership excellence." />
+        </AnimatedSection>
+        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl bg-border md:grid-cols-3">
+          {clients.map((c, i) => (
+            <AnimatedSection key={c.label} delay={i * 0.08}>
+              <div className="group flex h-full flex-col items-center gap-4 bg-background px-4 py-12 transition-colors hover:bg-cream">
+                <c.icon className="h-10 w-10 text-gold" aria-hidden="true" />
+                <p className="font-body font-semibold text-foreground text-sm text-center">{c.label}</p>
+              </div>
+            </AnimatedSection>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    {/* CTA */}
+    <section className="section-padding navy-gradient text-center">
+      <AnimatedSection>
+        <div className="max-w-3xl mx-auto">
+          <h2 className="font-heading text-4xl md:text-7xl font-normal tracking-tight text-primary-foreground mb-6">
+            Ready to Transform{" "}
+            <span className="gold-text">Your Organization?</span>
+          </h2>
+          <p className="font-body text-primary-foreground/60 text-lg mb-10">
+            Let us help you unlock your leadership potential and drive sustainable growth.
+          </p>
+          <Link to="/contact" className="inline-block px-10 py-4 gold-gradient text-navy-dark font-body font-semibold text-sm uppercase tracking-wider rounded-full hover:opacity-90 transition-opacity">
+            Schedule a Consultation
+          </Link>
+        </div>
+      </AnimatedSection>
+    </section>
+  </div>
+);
 
 export default Index;

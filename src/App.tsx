@@ -1,94 +1,65 @@
-import { Suspense, lazy, useEffect, useState } from "react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
-const Toaster = lazy(() => import("@/components/ui/sonner").then((m) => ({ default: m.Toaster })));
+import { ReactNode, useEffect } from "react";
+import { Toaster as Sonner } from "@/components/ui/sonner";
+import { Toaster } from "@/components/ui/toaster";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { I, Icon } from "@/components/icons";
 import Index from "./pages/Index";
+import About from "./pages/About";
+import Services from "./pages/Services";
+import Contact from "./pages/Contact";
+import Blog from "./pages/Blog";
+import Books from "./pages/Books";
+import Admin from "./pages/Admin";
+import NotFound from "./pages/NotFound";
 
-const About = lazy(() => import("./pages/About"));
-const Services = lazy(() => import("./pages/Services"));
-const ServiceDetail = lazy(() => import("./pages/ServiceDetail"));
-const Contact = lazy(() => import("./pages/Contact"));
-const Booking = lazy(() => import("./pages/Booking"));
-const Blog = lazy(() => import("./pages/Blog"));
-const BlogPost = lazy(() => import("./pages/BlogPost"));
-const Books = lazy(() => import("./pages/Books"));
-const BookDetail = lazy(() => import("./pages/BookDetail"));
-const Faq = lazy(() => import("./pages/Faq"));
-const Privacy = lazy(() => import("./pages/Legal").then((m) => ({ default: m.Privacy })));
-const Terms = lazy(() => import("./pages/Legal").then((m) => ({ default: m.Terms })));
-const Admin = lazy(() => import("./pages/Admin"));
-const NotFound = lazy(() => import("./pages/NotFound"));
+const queryClient = new QueryClient();
 
-const ScrollToTop = () => {
-  const { pathname, hash } = useLocation();
-  useEffect(() => {
-    if (hash) {
-      document.querySelector(hash)?.scrollIntoView({ behavior: "smooth" });
-    } else {
-      window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
-    }
-  }, [pathname, hash]);
-  return null;
-};
-
-const BackToTop = () => {
-  const [visible, setVisible] = useState(false);
-  useEffect(() => {
-    const onScroll = () => setVisible(window.scrollY > 700);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-  if (!visible) return null;
+// Replays the page transition each time the address changes.
+const Pages = ({ children }: { children: ReactNode }) => {
+  const { pathname } = useLocation();
   return (
-    <button
-      type="button"
-      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-      aria-label="Back to top"
-      className="fixed bottom-6 right-6 z-40 rounded-full bg-navy p-3.5 text-gold shadow-xl transition-colors hover:bg-steel-dark"
-    >
-      <Icon icon={I.arrowUpRight} size={20} className="-rotate-45" />
-    </button>
+    <>
+      <div key={`curtain-${pathname}`} aria-hidden className="curtain" />
+      <div key={pathname} className="page-in">{children}</div>
+    </>
   );
 };
 
-const PageFallback = () => (
-  <div className="flex min-h-[60vh] items-center justify-center pt-20" role="status" aria-label="Loading page">
-    <Icon icon={I.refresh} size={18} className="animate-spin text-gold-deep" />
-  </div>
-);
+const ScrollTop = () => {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+};
 
 const App = () => (
-  <BrowserRouter>
-    <Suspense fallback={null}><Toaster /></Suspense>
-    <Navbar />
-    <ScrollToTop />
-    <main id="main">
-      <Suspense fallback={<PageFallback />}>
-        <Routes>
+  <QueryClientProvider client={queryClient}>
+    <TooltipProvider>
+      <Toaster />
+      <Sonner />
+      <BrowserRouter>
+        <ScrollTop />
+        <Navbar />
+        <Pages>
+<Routes>
           <Route path="/" element={<Index />} />
           <Route path="/about" element={<About />} />
           <Route path="/services" element={<Services />} />
-          <Route path="/services/:slug" element={<ServiceDetail />} />
-          <Route path="/books" element={<Books />} />
-          <Route path="/books/:slug" element={<BookDetail />} />
-          <Route path="/blog" element={<Blog />} />
-          <Route path="/blog/:slug" element={<BlogPost />} />
-          <Route path="/booking" element={<Booking />} />
           <Route path="/contact" element={<Contact />} />
-          <Route path="/faq" element={<Faq />} />
-          <Route path="/privacy" element={<Privacy />} />
-          <Route path="/terms" element={<Terms />} />
+          <Route path="/blog" element={<Blog />} />
+          <Route path="/books" element={<Books />} />
           <Route path="/admin" element={<Admin />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
-      </Suspense>
-    </main>
-    <Footer />
-    <BackToTop />
-  </BrowserRouter>
+        </Pages>
+        <Footer />
+      </BrowserRouter>
+    </TooltipProvider>
+  </QueryClientProvider>
 );
 
 export default App;

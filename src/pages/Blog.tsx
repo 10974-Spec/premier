@@ -1,182 +1,89 @@
-import { useEffect, useMemo, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import PageHeader from "@/components/PageHeader";
+import { useEffect, useState } from "react";
+import { Calendar, User } from "lucide-react";
 import AnimatedSection from "@/components/AnimatedSection";
-import { EmptyState, LoadingState, PageHero } from "@/components/shared";
-import { usePageTitle } from "@/lib/usePageTitle";
-import { PostCard, PostMeta } from "@/components/PostCard";
-import { ReadingArt } from "@/components/Illustrations";
-import { I, Icon } from "@/components/icons";
+import SectionHeading from "@/components/SectionHeading";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { loadPublishedPosts } from "@/lib/siteContent";
-import { filterPosts, mailtoLink, type PostSort } from "@/lib/content";
-import { siteContact } from "@/data/services";
 import type { BlogPost } from "@/data/blog";
 import { toast } from "sonner";
 
 const Blog = () => {
-  usePageTitle("Insights");
-  const [searchParams, setSearchParams] = useSearchParams();
   const [articles, setArticles] = useState<BlogPost[]>([]);
+  const [selected, setSelected] = useState<BlogPost | null>(null);
   const [loading, setLoading] = useState(true);
-  const [query, setQuery] = useState(searchParams.get("q") ?? "");
-  const [category, setCategory] = useState(searchParams.get("category") ?? "All");
-  const [sort, setSort] = useState<PostSort>("newest");
 
   useEffect(() => {
     let active = true;
     void loadPublishedPosts()
       .then((posts) => { if (active) setArticles(posts); })
-      .catch((error: unknown) => toast.error(error instanceof Error ? error.message : "Unable to load articles."))
+      .catch((error: unknown) => toast.error(error instanceof Error ? error.message : "Unable to load blog posts."))
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
   }, []);
 
-  const categories = useMemo(
-    () => ["All", ...Array.from(new Set(articles.map((a) => a.category))).sort()],
-    [articles],
-  );
-  const shown = useMemo(() => filterPosts(articles, { query, category, sort }), [articles, query, category, sort]);
-  const featured = !query && category === "All" && sort === "newest" ? shown[0] : undefined;
-  const grid = featured ? shown.slice(1) : shown;
-
-  const updateParams = (q: string, c: string) => {
-    const params = new URLSearchParams();
-    if (q) params.set("q", q);
-    if (c !== "All") params.set("category", c);
-    setSearchParams(params, { replace: true });
-  };
-
   return (
-    <div>
-      <PageHero
-        eyebrow="Blog & insights"
-        title="Thinking on leadership, strategy and change"
-        description="Perspectives from GLC on leading organizations through growth, transformation and uncertainty. Search by topic, or filter by category."
-        art={<ReadingArt className="h-auto w-full" />}
-      />
+  <div>
+    <PageHeader label="Blog & Insights" title={<>Thought <span className="text-gold">Leadership</span></>} intro="Insights, strategies, and perspectives on leadership, business transformation, and organizational growth." />
 
-      <section className="section-padding">
-        <div className="wrap">
-          <div className="grid gap-4 lg:grid-cols-[1fr_auto] lg:items-end">
-            <div>
-              <label htmlFor="blog-search" className="field-label">Search articles</label>
-              <div className="relative">
-                <Icon icon={I.search} size={20} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
-                <input
-                  id="blog-search"
-                  type="search"
-                  value={query}
-                  onChange={(e) => { setQuery(e.target.value); updateParams(e.target.value, category); }}
-                  placeholder="Try “culture”, “coaching” or “government”…"
-                  className="field pl-11"
-                />
-              </div>
-            </div>
-            <div>
-              <label htmlFor="blog-sort" className="field-label">Sort</label>
-              <select id="blog-sort" value={sort} onChange={(e) => setSort(e.target.value as PostSort)} className="field lg:w-52">
-                <option value="newest">Newest first</option>
-                <option value="oldest">Oldest first</option>
-                <option value="title">Title A–Z</option>
-              </select>
-            </div>
-          </div>
-
-          <div className="mt-5 flex flex-wrap gap-2" role="group" aria-label="Filter by category">
-            {categories.map((c) => (
-              <button
-                key={c}
-                type="button"
-                aria-pressed={category === c}
-                onClick={() => { setCategory(c); updateParams(query, c); }}
-                className={`chip ${category === c ? "chip-active" : ""}`}
-              >
-                <Icon icon={c === "All" ? I.library : I.tag} size={18} /> {c}
-              </button>
-            ))}
-          </div>
-
-          {loading ? (
-            <LoadingState label="Loading articles…" />
-          ) : shown.length === 0 ? (
-            <div className="mt-12">
-              <EmptyState
-                icon="search"
-                title="No articles match that search"
-                text="Try a shorter search term, or clear the category filter to see every article."
-                action={
-                  <button
-                    type="button"
-                    className="btn-navy"
-                    onClick={() => { setQuery(""); setCategory("All"); updateParams("", "All"); }}
-                  >
-                    Clear search and filters
-                  </button>
-                }
-              />
-            </div>
-          ) : (
-            <>
-              <p className="mt-8 font-body text-sm text-muted-foreground" role="status">
-                Showing {shown.length} of {articles.length} article{articles.length === 1 ? "" : "s"}
-                {category !== "All" ? ` in ${category}` : ""}{query ? ` matching “${query}”` : ""}.
-              </p>
-
-              {featured && (
-                <AnimatedSection className="mt-8">
-                  <article className="grid overflow-hidden rounded-md border border-border bg-cream-dark/70 lg:grid-cols-2">
-                    <Link to={`/blog/${featured.slug}`} aria-label={`Read: ${featured.title}`} className="block">
-                      {featured.coverUrl ? (
-                        <img src={featured.coverUrl} alt="" width={800} height={520} className="h-full min-h-64 w-full object-cover" />
-                      ) : (
-                        <ReadingArt className="h-full min-h-64 w-full object-contain" title="" />
-                      )}
-                    </Link>
-                    <div className="flex flex-col p-7 md:p-10">
-                      <p className="eyebrow">Featured article</p>
-                      <h2 className="mt-3 font-heading text-2xl font-bold leading-snug md:text-3xl">
-                        <Link to={`/blog/${featured.slug}`} className="hover:text-gold-deep">{featured.title}</Link>
-                      </h2>
-                      <div className="mt-4"><PostMeta post={featured} /></div>
-                      <p className="mt-4 flex-1 font-body leading-relaxed text-muted-foreground">{featured.excerpt}</p>
-                      <Link to={`/blog/${featured.slug}`} className="btn-navy mt-7 self-start">
-                        Read the article <Icon icon={I.arrowRight} size={20} />
-                      </Link>
-                    </div>
-                  </article>
-                </AnimatedSection>
-              )}
-
-              <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                {grid.map((post, i) => (
-                  <AnimatedSection key={post.slug} delay={i * 0.05} className="h-full">
-                    <PostCard post={post} />
-                  </AnimatedSection>
-                ))}
-              </div>
-            </>
-          )}
+    <section className="section-padding">
+      <div className="max-w-6xl mx-auto">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {articles.map((a, i) => (
+            <AnimatedSection key={a.id} delay={i * 0.08}>
+              <article className="bg-background border border-border rounded-3xl overflow-hidden hover:shadow-lg transition-shadow duration-300 group h-full flex flex-col">
+                {a.coverUrl ? <div className="photo h-44 w-full "><img src={a.coverUrl} alt="" className="kenburns h-full w-full object-cover" /></div> : <div className="h-2 gold-gradient" />}
+                <div className="p-7 flex flex-col flex-1">
+                  <span className="text-gold-dark font-body text-xs font-semibold tracking-widest uppercase">{a.category}</span>
+                  <h3 className="font-heading text-lg font-bold text-foreground mt-3 mb-3 group-hover:text-gold transition-colors">{a.title}</h3>
+                  <p className="font-body text-sm text-muted-foreground leading-relaxed mb-5 flex-1">{a.excerpt}</p>
+                  <div className="flex items-center justify-between text-xs text-muted-foreground font-body">
+                    <span className="flex items-center gap-1.5"><User size={12} />{a.author}</span>
+                    <span className="flex items-center gap-1.5"><Calendar size={12} />{new Date(a.date).toLocaleDateString("en-KE", { dateStyle: "medium" })}</span>
+                  </div>
+                  <button onClick={() => setSelected(a)} className="mt-5 self-start text-sm font-semibold text-gold-dark hover:underline">Read article</button>
+                </div>
+              </article>
+            </AnimatedSection>
+          ))}
         </div>
-      </section>
+        {loading && <p className="py-10 text-center text-sm text-muted-foreground">Loading articles…</p>}
+        {!loading && articles.length === 0 && <p className="py-10 text-center text-sm text-muted-foreground">No published articles yet.</p>}
+      </div>
+    </section>
 
-      <section className="section-padding bg-cream-dark">
-        <AnimatedSection className="wrap">
-          <div className="mx-auto max-w-2xl text-center">
-            <Icon icon={I.news} size={20} className="mx-auto text-gold-deep" />
-            <h2 className="mt-4 font-heading text-3xl font-bold">Get insights by email</h2>
-            <p className="mx-auto mt-3 max-w-xl font-body leading-relaxed text-muted-foreground">
-              Ask to join the GLC insights list and new articles on leadership and strategy will come to
-              your inbox. One email, no spam — and you can ask to be removed at any time.
-            </p>
-            <a
-              href={mailtoLink(siteContact.email, "Subscribe to GLC insights", "Hello GLC team,\n\nPlease add me to the GLC insights mailing list.\n\nName: ")}
-              className="btn-gold mt-7"
-            >
-              <Icon icon={I.mail} size={18} /> Subscribe by email
-            </a>
-          </div>
-        </AnimatedSection>
-      </section>
-    </div>
+    <Dialog open={Boolean(selected)} onOpenChange={(open) => { if (!open) setSelected(null); }}>
+      <DialogContent className="max-h-[90vh] max-w-3xl overflow-y-auto">
+        {selected && <>
+          {selected.coverUrl && <div className="photo max-h-72 w-full "><img src={selected.coverUrl} alt="" className="kenburns h-full w-full object-cover" /></div>}
+          <DialogHeader>
+            <DialogDescription className="text-gold">{selected.category} · {selected.author} · {new Date(selected.date).toLocaleDateString("en-KE", { dateStyle: "long" })}</DialogDescription>
+            <DialogTitle className="font-heading text-2xl">{selected.title}</DialogTitle>
+          </DialogHeader>
+          <div className="whitespace-pre-wrap font-body text-sm leading-7 text-muted-foreground">{selected.body}</div>
+        </>}
+      </DialogContent>
+    </Dialog>
+
+    {/* Newsletter */}
+    <section className="section-padding bg-cream">
+      <AnimatedSection>
+        <div className="max-w-xl mx-auto text-center">
+          <SectionHeading label="Stay Updated" title="Subscribe to Our Newsletter" description="Get the latest insights on leadership and strategy delivered to your inbox." />
+          <form onSubmit={(e) => { e.preventDefault(); }} className="flex gap-3 mt-2">
+            <input
+              type="email"
+              placeholder="Your email address"
+              className="flex-1 px-4 py-3.5 rounded-xl bg-background border border-border font-body text-sm focus:outline-none focus:ring-2 focus:ring-gold/40"
+            />
+            <button className="px-6 py-3 gold-gradient text-navy-dark font-body font-semibold text-sm uppercase tracking-wider rounded-full hover:opacity-90 transition-opacity">
+              Subscribe
+            </button>
+          </form>
+        </div>
+      </AnimatedSection>
+    </section>
+  </div>
   );
 };
 

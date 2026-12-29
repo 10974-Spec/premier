@@ -1,7 +1,6 @@
 import { blogPosts as fallbackPosts, type BlogPost } from "@/data/blog";
 import { books as fallbackBooks, type Book } from "@/data/books";
 import { supabase } from "@/lib/supabase";
-import { slugify } from "@/lib/content";
 
 export interface ConsultationBooking {
   name: string;
@@ -14,23 +13,19 @@ export interface ConsultationBooking {
   message: string;
 }
 
-export const isSupabaseConfigured = () => Boolean(supabase);
-
 export const loadPublishedPosts = async (): Promise<BlogPost[]> => {
   if (!supabase) return fallbackPosts;
 
   const { data, error } = await supabase
     .from("blog_posts")
-    .select("id, slug, title, excerpt, body, category, author, cover_url, published, published_at")
+    .select("id, title, excerpt, body, category, author, cover_url, published, published_at")
     .eq("published", true)
     .order("published_at", { ascending: false });
 
   if (error) throw error;
-  if (!data || data.length === 0) return fallbackPosts;
 
-  return data.map((post) => ({
+  return (data ?? []).map((post) => ({
     id: post.id,
-    slug: post.slug || slugify(post.title),
     title: post.title,
     excerpt: post.excerpt,
     body: post.body,
@@ -52,44 +47,25 @@ export const loadPublishedBooks = async (): Promise<Book[]> => {
     .order("created_at", { ascending: false });
 
   if (error) throw error;
-  if (!data || data.length === 0) return fallbackBooks;
 
-  return data.map((book) => ({
+  return (data ?? []).map((book) => ({
     id: book.id,
-    slug: slugify(book.title),
     title: book.title,
     author: book.author,
     price: Number(book.price),
     description: book.description,
     formats: book.formats,
-    cover: book.cover_url ?? undefined,
+    cover: book.cover_url,
   }));
 };
 
-export type BookingResult = { mode: "supabase" } | { mode: "local" };
-
-const PENDING_KEY = "glc-pending-bookings";
-
-/**
- * Saves a consultation request. With Supabase configured it inserts into
- * consultation_bookings. Without it, the request is kept on this device only
- * and the caller must tell the visitor plainly — never claim it was received.
- */
-export const submitConsultationBooking = async (booking: ConsultationBooking): Promise<BookingResult> => {
+export const submitConsultationBooking = async (booking: ConsultationBooking) => {
   if (!supabase) {
-    try {
-      const existing = JSON.parse(localStorage.getItem(PENDING_KEY) ?? "[]") as unknown[];
-      existing.push({ ...booking, saved_at: new Date().toISOString() });
-      localStorage.setItem(PENDING_KEY, JSON.stringify(existing));
-    } catch {
-      /* storage unavailable — the email fallback in the UI still works */
-    }
-    return { mode: "local" };
+    throw new Error("Online booking is not connected. Configure VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY, then apply the Supabase migrations.");
   }
 
   const { error } = await supabase.from("consultation_bookings").insert(booking);
   if (error) throw error;
-  return { mode: "supabase" };
 };
 
 export const uploadPublicImage = async (file: File, folder: "blogs" | "books") => {

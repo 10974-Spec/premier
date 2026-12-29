@@ -1,115 +1,99 @@
-import { useEffect, useState } from "react";
-import { Link, NavLink, useLocation } from "react-router-dom";
-import { I, Icon } from "@/components/icons";
-import { siteContact } from "@/data/services";
-import logoMark from "@/assets/logo-mark-160.webp";
+import { useState } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { Menu, X } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import logo from "@/assets/glc-logo.png";
 
 const navLinks = [
   { label: "Home", path: "/" },
   { label: "About", path: "/about" },
   { label: "Services", path: "/services" },
   { label: "Books", path: "/books" },
-  { label: "Insights", path: "/blog" },
-  { label: "FAQ", path: "/faq" },
+  { label: "Blog", path: "/blog" },
   { label: "Contact", path: "/contact" },
 ];
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
 
-  useEffect(() => { setIsOpen(false); }, [location.pathname]);
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-  useEffect(() => {
-    document.body.style.overflow = isOpen ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
-  }, [isOpen]);
-
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 bg-navy text-cream transition-shadow ${scrolled ? "shadow-[0_10px_30px_-12px_rgba(0,0,0,0.55)]" : ""}`}>
-      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded focus:bg-gold focus:px-4 focus:py-2 focus:font-semibold focus:text-navy">
-        Skip to content
-      </a>
-      <div className="wrap flex items-center justify-between gap-4 px-6 py-[14px]">
-        <Link to="/" className="flex min-w-0 items-center gap-3" aria-label="GLC Consulting — home">
-          <img src={logoMark} alt="" width={52} height={52} className="h-[52px] w-[52px] shrink-0 object-contain" />
-          <span className="min-w-0 leading-tight">
-            <span className="block truncate font-heading text-[17px] font-bold tracking-[-0.03em] sm:text-[19px]">Churchill Okore</span>
-            <span className="block font-body text-[8px] font-medium uppercase leading-snug tracking-[0.24em] text-gold sm:text-[9px]">
-              Global Leadership Consulting
-            </span>
-          </span>
-        </Link>
-
-        <nav className="hidden items-center gap-[26px] xl:flex" aria-label="Main">
-          {navLinks.map((link) => (
-            <NavLink
-              key={link.path}
-              to={link.path}
-              end={link.path === "/"}
-              className={({ isActive }) =>
-                `border-b-2 pb-1 font-body text-[14.5px] font-[550] tracking-wide transition-colors ${
-                  isActive ? "border-gold text-gold" : "border-transparent text-cream/75 hover:text-gold"
-                }`
-              }
-            >
-              {link.label}
-            </NavLink>
-          ))}
-          <Link to="/booking" className="btn-gold ml-1">
-            Book consultation
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-navy-dark/95 backdrop-blur-md border-b border-gold/10">
+      <div className="max-w-7xl mx-auto px-6 lg:px-12">
+        <div className="flex items-center justify-between h-20">
+          <Link to="/" className="flex items-center">
+            <img src={logo} alt="GLC Consulting" className="logo-live h-20 object-contain rounded" />
           </Link>
-        </nav>
 
-        <button
-          type="button"
-          onClick={() => setIsOpen((v) => !v)}
-          aria-expanded={isOpen}
-          aria-controls="mobile-menu"
-          aria-label={isOpen ? "Close menu" : "Open menu"}
-          className="rounded p-2 text-cream hover:text-gold xl:hidden"
-        >
-          <Icon icon={isOpen ? I.cancel : I.menu} size={24} />
-        </button>
-      </div>
-
-      {isOpen && (
-        <nav id="mobile-menu" className="h-[calc(100dvh/.9-5rem)] overflow-y-auto border-t border-cream/10 bg-navy xl:hidden" aria-label="Mobile">
-          <div className="wrap space-y-1 px-6 py-5">
+          {/* Desktop Nav */}
+          <div className="hidden lg:flex items-center gap-8">
             {navLinks.map((link) => (
-              <NavLink
+              <Link
                 key={link.path}
                 to={link.path}
-                end={link.path === "/"}
-                className={({ isActive }) =>
-                  `flex items-center justify-between rounded px-3 py-2.5 font-body text-[14px] font-medium ${
-                    isActive ? "bg-cream/10 text-gold" : "text-cream/85 hover:bg-cream/5"
-                  }`
-                }
+                className={`font-body text-sm tracking-wide uppercase transition-colors duration-200 ${
+                  location.pathname === link.path
+                    ? "text-gold"
+                    : "text-primary-foreground/70 hover:text-gold"
+                }`}
               >
                 {link.label}
-                <Icon icon={I.arrowRight} size={18} className="text-gold" />
-              </NavLink>
+              </Link>
             ))}
-            <Link to="/booking" className="btn-gold mt-4 w-full">
-              <Icon icon={I.calendarCheck} size={18} /> Book a consultation
+            <Link
+              to="/contact"
+              className="ml-2 px-5 py-2.5 gold-gradient text-navy-dark font-body text-sm font-semibold tracking-wide uppercase rounded-full transition-all duration-200 hover:opacity-90"
+            >
+              Book Consultation
             </Link>
-            <a href={`mailto:${siteContact.email}`} className="flex items-center gap-2 px-3 pt-4 font-body text-sm text-cream/70">
-              <Icon icon={I.mail} size={18} className="text-gold" /> {siteContact.email}
-            </a>
-            <p className="flex items-center gap-2 px-3 pb-2 pt-1 font-body text-sm text-cream/70">
-              <Icon icon={I.location} size={18} className="text-gold" /> {siteContact.location}
-            </p>
           </div>
-        </nav>
-      )}
-    </header>
+
+          {/* Mobile Toggle */}
+          <div className="lg:hidden flex items-center gap-2">
+
+            <button onClick={() => setIsOpen(!isOpen)} aria-label="Menu" aria-expanded={isOpen} className="text-primary-foreground">
+              {isOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile Menu */}
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            className="lg:hidden bg-navy border-t border-gold/10"
+          >
+            <div className="px-6 py-6 space-y-4">
+              {navLinks.map((link) => (
+                <Link
+                  key={link.path}
+                  to={link.path}
+                  onClick={() => setIsOpen(false)}
+                  className={`block font-body text-sm tracking-wide uppercase ${
+                    location.pathname === link.path
+                      ? "text-gold"
+                      : "text-primary-foreground/70"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              ))}
+              <Link
+                to="/contact"
+                onClick={() => setIsOpen(false)}
+                className="block text-center mt-4 px-5 py-2.5 gold-gradient text-navy-dark font-body text-sm font-semibold tracking-wide uppercase rounded"
+              >
+                Book Consultation
+              </Link>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </nav>
   );
 };
 
