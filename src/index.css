@@ -95,6 +95,13 @@
   .btn { @apply inline-block rounded-full px-7 py-4 font-semibold transition-colors; }
   .btn-gold { @apply bg-gold text-navy-dark hover:bg-gold-light; }
   .btn-line { @apply border border-white/40 text-white hover:bg-white/10; }
+  /* Mission/Vision pop-out cards: bleed to the viewport edge, text stays on the container rhythm */
+  .mv-pop-left { padding: 2.5rem; padding-left: calc(1.5rem + 2.5rem); }
+  .mv-pop-right { padding: 2.5rem; padding-right: calc(1.5rem + 2.5rem); }
+  @media (min-width: 768px) {
+    .mv-pop-left { padding: 3.5rem; padding-left: calc(max(3rem, (100vw - 80rem) / 2) + 3.5rem); }
+    .mv-pop-right { padding: 3.5rem; padding-right: calc(max(3rem, (100vw - 80rem) / 2) + 3.5rem); }
+  }
 }
 :focus-visible { outline: 3px solid hsl(212 90% 55%); outline-offset: 2px; }
 

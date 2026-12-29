@@ -32,23 +32,23 @@ const About = () => {
       </div>
     </section>
 
-    {/* Mission & Vision */}
-    <section className="section-padding bg-cream">
-      <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-12">
-        <AnimatedSection>
-          <div className="h-full rounded-3xl border-t-4 border-gold bg-background p-10 md:p-14">
-            <Icon icon={I.target} size={36} className="mb-6 text-gold-dark" />
-            <h3 className="font-heading text-3xl font-normal text-foreground mb-4">Our Mission</h3>
-            <p className="font-body text-muted-foreground leading-relaxed">
+    {/* Mission & Vision — SAWISHA-style pop-out cards: navy flush left, gold flush right */}
+    <section className="bg-cream py-20 lg:py-28 overflow-x-clip">
+      <div className="grid md:grid-cols-2 gap-8 lg:gap-12">
+        <AnimatedSection className="h-full">
+          <div className="mv-pop-left mr-6 md:mr-0 h-full rounded-r-3xl bg-navy text-white shadow-xl">
+            <Icon icon={I.target} size={36} className="mb-6 text-gold" />
+            <h3 className="font-heading text-3xl font-normal mb-4">Our Mission</h3>
+            <p className="font-body text-white/75 leading-relaxed">
               To empower leaders and transform organizations through innovative consulting solutions, strategic guidance, and transformational coaching that drives sustainable growth and creates lasting impact across industries and communities.
             </p>
           </div>
         </AnimatedSection>
-        <AnimatedSection delay={0.15}>
-          <div className="h-full rounded-3xl border-t-4 border-gold bg-background p-10 md:p-14">
-            <Icon icon={I.eye} size={36} className="mb-6 text-gold-dark" />
-            <h3 className="font-heading text-3xl font-normal text-foreground mb-4">Our Vision</h3>
-            <p className="font-body text-muted-foreground leading-relaxed">
+        <AnimatedSection delay={0.15} className="h-full">
+          <div className="mv-pop-right ml-6 md:ml-0 h-full rounded-l-3xl bg-gold text-navy-dark shadow-xl">
+            <Icon icon={I.eye} size={36} className="mb-6 text-navy" />
+            <h3 className="font-heading text-3xl font-normal mb-4">Our Vision</h3>
+            <p className="font-body text-navy-dark/80 leading-relaxed">
               To be the leading consulting firm in Africa and beyond, recognized for excellence in leadership development, organizational transformation, and business strategy — setting the global standard for impactful consulting.
             </p>
           </div>
